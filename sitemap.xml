@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lstaxnotary.com/</loc></url>
-  <url><loc>https://lstaxnotary.com/es.html</loc></url>
-  <url><loc>https://lstaxnotary.com/booking.html</loc></url>
-  <url><loc>https://lstaxnotary.com/booking-es.html</loc></url>
-  <url><loc>https://lstaxnotary.com/prepare.html</loc></url>
-  <url><loc>https://lstaxnotary.com/debt-cashflow.html</loc></url>
-  <url><loc>https://lstaxnotary.com/fna.html</loc></url>
-  <url><loc>https://lstaxnotary.com/fna-es.html</loc></url>
-  <url><loc>https://lstaxnotary.com/life-session.html</loc></url>
-  <url><loc>https://lstaxnotary.com/life-session-es.html</loc></url>
-  <url><loc>https://lstaxnotary.com/privacy.html</loc></url>
-  <url><loc>https://lstaxnotary.com/privacy-es.html</loc></url>
-  <url><loc>https://lstaxnotary.com/terms.html</loc></url>
-  <url><loc>https://lstaxnotary.com/terms-es.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://lstaxnotary.com/</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/es.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://lstaxnotary.com/"/></url>
+  <url><loc>https://lstaxnotary.com/es.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/es.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://lstaxnotary.com/"/></url>
+  <url><loc>https://lstaxnotary.com/booking.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/booking.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/booking-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/booking-es.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/booking.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/booking-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/fna.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/fna.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/fna-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/fna-es.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/fna.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/fna-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/life-session.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/life-session.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/life-session-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/life-session-es.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/life-session.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/life-session-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/privacy.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/privacy.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/privacy-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/privacy-es.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/privacy.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/privacy-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/terms.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/terms.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/terms-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/terms-es.html</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://lstaxnotary.com/terms.html"/><xhtml:link rel="alternate" hreflang="es" href="https://lstaxnotary.com/terms-es.html"/></url>
+  <url><loc>https://lstaxnotary.com/prepare.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://lstaxnotary.com/debt-cashflow.html</loc><lastmod>2026-11-30</lastmod></url>
 </urlset>

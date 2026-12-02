@@ -175,7 +175,7 @@ body{background:#f6f1e8}
 .ls-mega-btn[aria-expanded="true"]{background:#16244d;color:#ecc95f}
 .ls-mega-btn[aria-expanded="true"]:after{transform:rotate(225deg)}
 .ls-mega-btn:focus-visible,.ls-mega-panel a:focus-visible,.ls-mega-panel button:focus-visible{outline:3px solid #1f5fd2;outline-offset:2px}
-.ls-mega-panel{position:absolute;left:50%;right:auto;top:calc(100% + 12px);transform:translateX(-50%);width:min(calc(100vw - 32px),1180px);max-width:1180px;background:#fff;border-top:4px solid #ecc95f;box-shadow:0 18px 40px rgba(20,39,78,.22);padding:26px 0 30px}
+.ls-mega-panel{position:fixed;left:50%;right:auto;top:112px;transform:translateX(-50%);width:min(calc(100vw - 32px),1180px);max-width:1180px;background:#fff;border-top:4px solid #ecc95f;box-shadow:0 18px 40px rgba(20,39,78,.22);padding:26px 0 30px}
 .ls-mega-panel[hidden]{display:none}
 .ls-mega-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
 .ls-mega-panel button{display:block;align-self:start;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:14px 14px;cursor:pointer;font-family:Arial;color:#16244d}
@@ -267,7 +267,7 @@ img.brand-logo{width:74px!important;height:74px!important}
 .site-demo .ls-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;width:auto}
 .site-demo .header-cta,.site-demo .ls-mega-btn,.site-demo .ls-hamburger{min-height:48px;border-radius:6px;padding:12px 20px;font-size:15px;white-space:nowrap}
 .site-demo .ls-mega{position:relative}
-.site-demo .ls-mega-panel{left:50%;right:auto;transform:translateX(-50%);width:min(100vw - 32px,1180px);max-width:1180px;top:calc(100% + 12px);border-radius:0 0 12px 12px}
+.site-demo .ls-mega-panel{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(calc(100vw - 32px),1180px);max-width:1180px;top:148px;border-radius:0 0 12px 12px}
 .site-demo .ls-mega-inner{max-width:1180px!important;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 30px}
 .site-demo .ls-menu{padding:32px clamp(24px,6vw,90px)}
 .site-demo .ls-menu nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}

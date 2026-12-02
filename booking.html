@@ -75,7 +75,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div id="addons"></div>
 
 <div class="step">3 · Pay your $25 deposit</div>
-<div class="note-box"><strong>Booking deposit: $25</strong>, credited toward your total. First-time clients get 5% off the final total on notary services. The deposit is non-refundable; if we cannot cover your requested time, we will find someone to cover it or move the date with you. Apple Pay, card, Cash App Pay, Klarna and bank accepted. Right after payment you will tell us your preferred date and time here. By paying the deposit you allow L &amp; S to charge the remaining balance to the same payment method after your service is completed.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pay the $25 deposit</a></div>
+<div class="note-box"><strong>Booking deposit: $25</strong>, credited toward your total. First-time clients get 5% off the final total on notary services. Cancel at least 2 hours ahead of the appointment: choose a refund or free reschedule. Cancel less than 2 hours ahead: the $25 deposit is forfeited. If we cannot cover your requested time, we will arrange another notary or move the date with you. Apple Pay, card, Cash App Pay, Klarna and bank accepted. Right after payment you will tell us your preferred date and time here. By paying the deposit you allow L &amp; S to charge the remaining balance to the same payment method after your service is completed.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pay the $25 deposit</a></div>
 </div>
 </div>
 
@@ -92,7 +92,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <label class="field"><span>Email you used at payment</span><input type="email" id="f-email" autocomplete="email"></label>
 <button class="cta" id="send">Send my appointment request on WhatsApp</button>
 <p class="alt">Prefer email? Write to <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> with the same details.</p>
-<p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. If we cannot offer your requested time, we will find someone to cover it or move the date with you. The deposit is always non-refundable. We verify your deposit payment before confirming. Do not send documents or sensitive details through WhatsApp.</p>
+<p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. If we cannot offer your requested time, we will find someone to cover it or move the date with you. Cancel at least 2 hours ahead of the appointment: choose a refund or free reschedule. Cancel less than 2 hours ahead: the $25 deposit is forfeited. We verify your deposit payment before confirming. Do not send documents or sensitive details through WhatsApp.</p>
 </div>
 
 <p class="fineprint" id="pre-fineprint">By appointment. Do not send documents or sensitive details through WhatsApp.</p>
@@ -103,21 +103,29 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 </div>
 <script>
 const SERVICES=[
- {id:'mobile',name:'Mobile notary visit',price:'travel from $35 + $10 per notarization',
+ {id:'mobile',name:'Mobile notary visit',price:'$35 travel (first 10 miles included; +$20 beyond 10 miles) + $10 per notarized certificate',
   short:'We come to you in Miami-Dade, Broward or West Palm Beach.',
-  base:'Base rate: travel to you in Miami-Dade, Broward or West Palm Beach, from $35, plus $10 per notarization. You bring the documents and your ID; we handle the signing and notarization.',
-  addons:[['w1','1 witness, provided by us ($35)'],['w2','2 witnesses, provided by us ($70)'],['extra','Additional notarizations ($10 each, about 10 minutes each)'],['signer','Additional signer ($10)'],['ps','Printing and scanning ($60, includes 10 pages; $0.50 per additional page, about 10 minutes)'],['rush','Rush / same-day (from $150)']]},
+  base:'Mobile travel: $35, first 10 miles included; +$20 beyond 10 miles. General notarization: $10 per notarized certificate. Printing and scanning are priced separately; see the $60 rate for the first 10 pages and $0.50 per additional page. These general fees do not apply to closing packages.',
+  addons:[['w1','1 witness, provided by us ($35)'],['w2','2 witnesses, provided by us ($70)'],['signer','Additional signer ($10)'],['rush','Rush / same-day (from $150)'],['ps','Printing and scanning ($60 includes 10 pages; $0.50 per additional page)'],['courier-dade','Miami-Dade courier drop-off ($25; postage separate)'],['courier-broward','Broward courier drop-off ($50; postage separate)'],['courier-palm','Palm Beach courier drop-off ($75; postage separate)']]},
  {id:'ron',name:'Remote online notarization',price:'from $45 first act',
   short:'Notarized by video, from anywhere.',
   base:'Base rate: from $45 for the online video session and first notarization. Additional notarizations from $20 each; international signers from $75.',
   addons:[['extra','Additional notarizations (from $20 each)'],['intl','International signer (from $75)'],['signer','Additional signer ($25)'],['rush','Rush / same-day (from $150)']]},
- {id:'package',name:'Document signing package',price:'$350 per package',
+ {id:'package-buyer',name:'Buyer closing',price:'$250 mobile / $225 RON',short:'Buyer closing package',base:'The package price includes all closing services, travel, signing and notarizations. No travel, printing, scanning or per-certificate fees are added. The only extra is witnesses we provide, at $35 each.',addons:[['w1','Witness provided by us ($35)']]},
+ {id:'package-seller',name:'Seller closing',price:'$250 mobile / $225 RON',short:'Seller closing package',base:'The package price includes all closing services, travel, signing and notarizations. No travel, printing, scanning or per-certificate fees are added. The only extra is witnesses we provide, at $35 each.',addons:[['w1','Witness provided by us ($35)']]},
+ {id:'package-refi',name:'Refinance closing',price:'$250 mobile / $225 RON',short:'Refinance closing package',base:'The package price includes all closing services, travel, signing and notarizations. No travel, printing, scanning or per-certificate fees are added. The only extra is witnesses we provide, at $35 each.',addons:[['w1','Witness provided by us ($35)']]},
+ {id:'package-cash',name:'Cash buyer closing',price:'$125 mobile only',short:'Cash buyer closing package',base:'Mobile package for a cash buyer closing. Includes all closing services, travel, signing and notarizations. No travel, printing, scanning or per-certificate fees are added. The only extra is witnesses we provide, at $35 each.',addons:[['w1','Witness provided by us ($35)']]},
+{id:'package',name:'Estate-planning document signing package',price:'$350 per package',
   short:'Wills, powers of attorney, quit claim deeds and trusts.',
-  base:'The $350 package includes travel in Miami-Dade, Broward and West Palm Beach, printing from your file, the signing and notarizations, scanning, and delivery of the finished documents.',
-  addons:[['w1','1 witness, provided by us ($35)'],['w2','2 witnesses, provided by us ($70)'],['rush','Rush / same-day (from $150)']]},
- {id:'immigration',name:'Immigration form preparation',price:'$200',
+  base:'The $350 package is all-inclusive except for witnesses at $35 each. It includes travel, printing from your file, signing, notarizations, scanning, and delivery of the completed documents.',
+  addons:[['w1','Witness provided by us ($35)']]},
+ {id:'immigration',name:'Immigration form help (Notary)',price:'$200',
   short:'Help completing the immigration forms you choose.',
   base:'We help you complete the immigration forms you choose, using the information you provide. We are not attorneys: we cannot choose your forms, give legal advice, or represent you before any agency. The $200 price is flat; no discounts apply.',
+  addons:[]},
+ {id:'reverse',name:'Reverse mortgage signing',price:'$325 reference',
+  short:'Reference price for a mobile reverse-mortgage signing; confirm scope before booking.',
+  base:'Reference only: $325 mobile. Confirm package scope, eligibility and any additional fees before accepting a booking.',
   addons:[]},
  {id:'apostille',name:'Apostille processing',price:'from $150',
   short:'Apostilles for documents headed abroad.',
@@ -131,9 +139,9 @@ const SERVICES=[
   short:'Notarizations at hospitals and correctional facilities.',
   base:'Notarizations at hospitals and correctional facilities are arranged case by case. Tell us the facility and situation in your request and we will quote it.',
   addons:[]},
- {id:'wedding',name:'Wedding officiant',price:'contact us for pricing',
+ {id:'wedding',name:'Wedding officiant',price:'$300',
   short:'Wedding ceremony officiant services.',
-  base:'Wedding ceremony officiant services. Tell us about your ceremony, the date and the location in your request and we will quote it.',
+  base:'Wedding officiant service inside Notary: $300. See the notary-services area for general travel pricing.',
   addons:[]},
  {id:'tax-personal',name:'Personal tax return',price:'$200',
   short:'Individual income tax return preparation.',
@@ -142,6 +150,10 @@ const SERVICES=[
  {id:'tax-business',name:'Corporate / business tax return',price:'$550',
   short:'Corporate and business tax return preparation.',
   base:'Corporate or business tax return preparation, with federal and state e-filing. Year-round support, not just tax season.',
+  addons:[]},
+ {id:'business',name:'LLC and business services',price:'LLC $300 · website $599 · bundle $999.99',
+  short:'LLC paperwork, business website creation, and the combined startup bundle.',
+  base:'Florida LLC paperwork: $300 total including required state filing fees. Business website creation: $599. LLC + business website startup bundle: $999.99 one time, including Florida LLC paperwork and required state fees, bilingual website setup, logo, business-listing setup, initial domain/business-email setup and SEO. Ongoing subscriptions and renewals are paid by the client.',
   addons:[]},
  {id:'llc',name:'Florida LLC paperwork',price:'$300 total',
   short:'Clerical help with Florida business filings.',
@@ -161,7 +173,8 @@ const $=id=>document.getElementById(id);
 const PAID=new URLSearchParams(location.search).get('paid')==='1';
 
 const svcBox=$('services');
-SERVICES.forEach(s=>{
+const SERVICE_MENU=SERVICES.filter(s=>!['llc','website','bundle'].includes(s.id));
+SERVICE_MENU.forEach(s=>{
  const el=document.createElement('label');
  el.className='card';
  el.dataset.svcId=s.id;

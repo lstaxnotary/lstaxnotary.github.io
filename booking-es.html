@@ -75,7 +75,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div id="addons"></div>
 
 <div class="step">3 · Pague su depósito de $25</div>
-<div class="note-box"><strong>Depósito de reserva: $25</strong>, acreditado a su total. Los clientes nuevos reciben un 5% de descuento en el total final de servicios notariales. El depósito no es reembolsable; si no podemos cubrir su horario solicitado, encontraremos a alguien que lo cubra o moveremos la fecha con usted. Aceptamos Apple Pay, tarjeta, Cash App Pay, Klarna y banco. Justo después del pago, usted nos dirá su fecha y hora preferida aquí. Al pagar el depósito, usted permite que L &amp; S cargue el saldo restante al mismo método de pago una vez completado su servicio.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pague el depósito de $25</a></div>
+<div class="note-box"><strong>Depósito de reserva: $25</strong>, acreditado a su total. Los clientes nuevos reciben un 5% de descuento en el total final de servicios notariales. Si cancela con al menos 2 horas de anticipación a la cita, elige un reembolso o un cambio de fecha sin cargo. Si cancela con menos de 2 horas de anticipación, se pierde el depósito de $25. Si no podemos cubrir su horario solicitado, coordinaremos otro notario o cambiaremos la fecha con usted. Aceptamos Apple Pay, tarjeta, Cash App Pay, Klarna y banco. Justo después del pago, usted nos dirá su fecha y hora preferida aquí. Al pagar el depósito, usted permite que L &amp; S cargue el saldo restante al mismo método de pago una vez completado su servicio.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pague el depósito de $25</a></div>
 </div>
 </div>
 
@@ -92,7 +92,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <label class="field"><span>Correo que usó en el pago</span><input type="email" id="f-email" autocomplete="email"></label>
 <button class="cta" id="send">Enviar mi solicitud de cita por WhatsApp</button>
 <p class="alt">¿Prefiere correo? Escriba a <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> con los mismos datos.</p>
-<p class="fineprint">Solo con cita. Los horarios solicitados son solicitudes, nunca horarios garantizados. Haremos lo posible por ajustarnos a su horario preferido y lo confirmaremos personalmente. Las respuestas pueden tomar tiempo. Si no podemos ofrecerle el horario solicitado, encontraremos a alguien que lo cubra o moveremos la fecha con usted. El depósito nunca es reembolsable. Verificamos el pago de su depósito antes de confirmar. No envíe documentos ni datos sensibles por WhatsApp.</p>
+<p class="fineprint">Solo con cita. Los horarios solicitados son solicitudes, nunca horarios garantizados. Haremos lo posible por ajustarnos a su horario preferido y lo confirmaremos personalmente. Las respuestas pueden tomar tiempo. Si no podemos ofrecerle el horario solicitado, coordinaremos otro notario o cambiaremos la fecha con usted. Si cancela con al menos 2 horas de anticipación a la cita, elige un reembolso o un cambio de fecha sin cargo. Si cancela con menos de 2 horas de anticipación, se pierde el depósito de $25. Verificamos el pago de su depósito antes de confirmar. No envíe documentos ni datos sensibles por WhatsApp.</p>
 </div>
 
 <p class="fineprint" id="pre-fineprint">Solo con cita. No envíe documentos ni datos sensibles por WhatsApp.</p>
@@ -103,21 +103,29 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 </div>
 <script>
 const SERVICES=[
- {id:'mobile',name:'Visita notarial móvil',price:'viaje desde $35 + $10 por notarización',
+ {id:'mobile',name:'Visita notarial móvil',price:'$35 de viaje (primeras 10 millas incluidas) + $20 después de 10 millas + $10 por certificado notarizado',
   short:'Vamos a usted en Miami-Dade, Broward o West Palm Beach.',
-  base:'Tarifa base: viaje a su ubicación en Miami-Dade, Broward o West Palm Beach, desde $35, más $10 por notarización. Usted trae los documentos y su identificación; nosotros nos encargamos de la firma y la notarización.',
-  addons:[['w1','1 testigo, proporcionado por nosotros ($35)'],['w2','2 testigos, proporcionados por nosotros ($70)'],['extra','Notarizaciones adicionales ($10 cada una, unos 10 minutos cada una)'],['signer','Firmante adicional ($10)'],['ps','Impresión y escaneo ($60, incluye 10 páginas; $0.50 por página adicional, unos 10 minutos)'],['rush','Servicio urgente / el mismo día (desde $150)']]},
+  base:'Viaje móvil: $35, incluye las primeras 10 millas; +$20 después de 10 millas. Notarización general: $10 por certificado notarizado. La impresión y el escaneo tienen un precio aparte; consulte la tarifa de $60 para las primeras 10 páginas y $0.50 por página adicional. Estas tarifas generales no se agregan a los paquetes de cierre.',
+  addons:[['w1','1 testigo, proporcionado por nosotros ($35)'],['w2','2 testigos, proporcionados por nosotros ($70)'],['signer','Firmante adicional ($10)'],['rush','Servicio urgente / el mismo día (desde $150)'],['ps','Impresión y escaneo ($60 incluye 10 páginas; $0.50 por página adicional)'],['courier-dade','Mensajería Miami-Dade ($25; franqueo aparte)'],['courier-broward','Mensajería Broward ($50; franqueo aparte)'],['courier-palm','Mensajería Palm Beach ($75; franqueo aparte)']]},
  {id:'ron',name:'Notarización remota en línea',price:'desde $45 el primer acta',
   short:'Notarización por video, desde cualquier lugar.',
   base:'Tarifa base: desde $45 por la sesión en línea por video y la primera notarización. Notarizaciones adicionales desde $20 cada una; firmantes internacionales desde $75.',
   addons:[['extra','Notarizaciones adicionales (desde $20 cada una)'],['intl','Firmante internacional (desde $75)'],['signer','Firmante adicional ($25)'],['rush','Servicio urgente / el mismo día (desde $150)']]},
- {id:'package',name:'Paquete de firma de documentos',price:'$350 por paquete',
+ {id:'package-buyer',name:'Cierre de compra',price:'$250 móvil / $225 RON',short:'Paquete de cierre del comprador',base:'El precio del paquete incluye todos los servicios del cierre, el viaje, la firma y las notarizaciones. No se agregan tarifas de viaje, impresión, escaneo ni certificados notarizados. Lo único adicional son los testigos que proporcionemos: $35 cada uno.',addons:[['w1','Testigo proporcionado por nosotros ($35)']]},
+ {id:'package-seller',name:'Cierre de venta',price:'$250 móvil / $225 RON',short:'Paquete de cierre del vendedor',base:'El precio del paquete incluye todos los servicios del cierre, el viaje, la firma y las notarizaciones. No se agregan tarifas de viaje, impresión, escaneo ni certificados notarizados. Lo único adicional son los testigos que proporcionemos: $35 cada uno.',addons:[['w1','Testigo proporcionado por nosotros ($35)']]},
+ {id:'package-refi',name:'Cierre de refinanciamiento',price:'$250 móvil / $225 RON',short:'Paquete de cierre de refinanciamiento',base:'El precio del paquete incluye todos los servicios del cierre, el viaje, la firma y las notarizaciones. No se agregan tarifas de viaje, impresión, escaneo ni certificados notarizados. Lo único adicional son los testigos que proporcionemos: $35 cada uno.',addons:[['w1','Testigo proporcionado por nosotros ($35)']]},
+ {id:'package-cash',name:'Cierre de comprador en efectivo',price:'$125 móvil; solo móvil',short:'Paquete de cierre de comprador en efectivo',base:'Paquete móvil para cierre de comprador en efectivo. Incluye todos los servicios del cierre, el viaje, la firma y las notarizaciones. No se agregan tarifas de viaje, impresión, escaneo ni certificados notarizados. Lo único adicional son los testigos que proporcionemos: $35 cada uno.',addons:[['w1','Testigo proporcionado por nosotros ($35)']]},
+{id:'package',name:'Paquete de firma de documentos de planificación patrimonial',price:'$350 por paquete',
   short:'Testamentos, poderes notariales, escrituras quit claim y fideicomisos.',
-  base:'El paquete de $350 incluye el viaje en Miami-Dade, Broward y West Palm Beach, la impresión desde su archivo, la firma y las notarizaciones, el escaneo y la entrega de los documentos terminados.',
-  addons:[['w1','1 testigo, proporcionado por nosotros ($35)'],['w2','2 testigos, proporcionados por nosotros ($70)'],['rush','Servicio urgente / el mismo día (desde $150)']]},
- {id:'immigration',name:'Preparación de formularios de inmigración',price:'$200',
+  base:'El paquete de $350 es todo incluido, excepto los testigos: $35 cada uno. Incluye el viaje, impresión de su archivo, firma, notarizaciones, escaneo y entrega de documentos terminados.',
+  addons:[['w1','Testigo proporcionado por nosotros ($35)']]},
+ {id:'immigration',name:'Ayuda con formularios de inmigración (Notaría)',price:'$200',
   short:'Ayuda para completar los formularios de inmigración que usted elija.',
   base:'Le ayudamos a completar los formularios de inmigración que usted elija, con la información que usted nos proporciona. No somos abogados: no podemos elegir sus formularios, darle asesoramiento legal ni representarlo ante ninguna agencia. El precio de $200 es fijo; no aplican descuentos.',
+  addons:[]},
+ {id:'reverse',name:'Firma de hipoteca inversa',price:'$325 referencia',
+  short:'Precio de referencia para una firma móvil de hipoteca inversa; confirme el alcance antes de reservar.',
+  base:'Solo como referencia: $325 móvil. Confirme el alcance del paquete, la elegibilidad y cualquier cargo adicional antes de aceptar la reserva.',
   addons:[]},
  {id:'apostille',name:'Tramitación de apostillas',price:'desde $150',
   short:'Apostillas para documentos que van al extranjero.',
@@ -131,9 +139,9 @@ const SERVICES=[
   short:'Notarizaciones en hospitales y centros correccionales.',
   base:'Las notarizaciones en hospitales y centros correccionales se coordinan caso por caso. Cuéntenos el lugar y la situación en su solicitud y le daremos un precio.',
   addons:[]},
- {id:'wedding',name:'Oficiante de bodas',price:'consulte precios',
+ {id:'wedding',name:'Oficiante de bodas',price:'$300',
   short:'Servicios de oficiante para ceremonias de boda.',
-  base:'Servicios de oficiante para ceremonias de boda. Cuéntenos sobre su ceremonia, la fecha y el lugar en su solicitud y le daremos un precio.',
+  base:'Servicio de oficiante de bodas dentro de Notaría: $300. Consulte el área de servicios notariales para las tarifas generales de viaje.',
   addons:[]},
  {id:'tax-personal',name:'Declaración de impuestos personal',price:'$200',
   short:'Preparación de la declaración de impuestos individual.',
@@ -143,6 +151,9 @@ const SERVICES=[
   short:'Preparación de declaraciones de impuestos corporativas y de negocio.',
   base:'Preparación de la declaración de impuestos corporativa o de negocio, con presentación electrónica federal y estatal. Apoyo todo el año, no solo en temporada de impuestos.',
   addons:[]},
+ {id:'business',name:'Servicios de LLC y negocios',price:'LLC $300 · sitio web $599 · paquete combinado $999.99',
+  short:'Trámites de LLC, creación de sitios web para negocios y paquete inicial combinado.',
+  base:'Trámites de LLC en Florida: $300 total, incluidas las tarifas estatales requeridas. Creación de sitio web comercial: $599. Paquete inicial LLC + sitio web comercial: $999.99 una sola vez, incluye trámites de LLC en Florida y tarifas estatales requeridas, configuración de sitio web bilingüe, logotipo, perfiles comerciales, configuración inicial de dominio y correo comercial y SEO. El cliente paga suscripciones y renovaciones continuas.', addons:[]},
  {id:'llc',name:'Trámites de LLC en Florida',price:'$300 en total',
   short:'Ayuda clerical con presentaciones de negocios en Florida.',
   base:'Trámites de LLC en Florida: $300 en total, incluyendo los cargos de presentación del estado. Ayuda clerical con el papeleo usando su información escrita y sus decisiones, en los formularios que usted elija.',
@@ -161,7 +172,8 @@ const $=id=>document.getElementById(id);
 const PAID=new URLSearchParams(location.search).get('paid')==='1';
 
 const svcBox=$('services');
-SERVICES.forEach(s=>{
+const SERVICE_MENU=SERVICES.filter(s=>!['llc','website','bundle'].includes(s.id));
+SERVICE_MENU.forEach(s=>{
  const el=document.createElement('label');
  el.className='card';
  el.dataset.svcId=s.id;

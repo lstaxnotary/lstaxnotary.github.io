@@ -41,6 +41,8 @@ h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
 .chip.sel small{color:var(--royal)}
 .tz{text-align:center;font-size:12px;color:var(--muted);margin:4px 0 10px}
 label.field{display:block;margin-bottom:14px}
+.optin{display:flex;gap:10px;align-items:flex-start;margin:6px 0 16px;font-size:13px;line-height:1.55;color:var(--muted)}
+.optin input{margin-top:3px;width:18px;height:18px;flex:none}
 label.field span{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
 input[type=text],input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff}
 .note-box{background:#fff7e6;border:1px solid #ecd9a8;border-radius:12px;padding:16px 20px;margin:22px 0;color:#4a3a12;font-size:14px}
@@ -90,12 +92,13 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="step">5 · Envíe su solicitud</div>
 <label class="field"><span>Su nombre</span><input type="text" id="f-name" autocomplete="name"></label>
 <label class="field"><span>Correo que usó en el pago</span><input type="email" id="f-email" autocomplete="email"></label>
+<label class="optin"><input type="checkbox" id="f-optin"><span>Opcional: marque esta casilla para recibir noticias y ofertas ocasionales de L &amp; S Tax and Notary Services sobre nuestros otros servicios (impuestos, notario, LLC, educación sobre seguros y más). Puede cancelar cuando quiera respondiendo STOP a un texto o con el enlace de cancelar en un correo. Si no la marca, solo usaremos sus datos para responder a esta solicitud.</span></label>
 <button class="cta" id="send">Enviar mi solicitud de cita por WhatsApp</button>
 <p class="alt">¿Prefiere correo? Escriba a <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> con los mismos datos.</p>
-<p class="fineprint">Solo con cita. Los horarios solicitados son solicitudes, nunca horarios garantizados. Haremos lo posible por ajustarnos a su horario preferido y lo confirmaremos personalmente. Las respuestas pueden tomar tiempo. Si no podemos ofrecerle el horario solicitado, coordinaremos otro notario o cambiaremos la fecha con usted. Si cancela con al menos 2 horas de anticipación a la cita, elige un reembolso o un cambio de fecha sin cargo. Si cancela con menos de 2 horas de anticipación, se pierde el depósito de $25. Verificamos el pago de su depósito antes de confirmar. No envíe documentos ni datos sensibles por WhatsApp.</p>
+<p class="fineprint">Solo con cita. Los horarios solicitados son solicitudes, nunca horarios garantizados. Haremos lo posible por ajustarnos a su horario preferido y lo confirmaremos personalmente. Las respuestas pueden tomar tiempo. Si no podemos ofrecerle el horario solicitado, coordinaremos otro notario o cambiaremos la fecha con usted. Si cancela con al menos 2 horas de anticipación a la cita, elige un reembolso o un cambio de fecha sin cargo. Si cancela con menos de 2 horas de anticipación, se pierde el depósito de $25. Verificamos el pago de su depósito antes de confirmar. Nunca envíe identificaciones, números de Seguro Social ni de tarjeta por WhatsApp ni por el chat del sitio web. Le diremos cómo enviar documentos de forma protegida.</p>
 </div>
 
-<p class="fineprint" id="pre-fineprint">Solo con cita. No envíe documentos ni datos sensibles por WhatsApp.</p>
+<p class="fineprint" id="pre-fineprint">Solo con cita. Nunca envíe identificaciones, números de Seguro Social ni de tarjeta por WhatsApp ni por el chat del sitio web. Le diremos cómo enviar documentos de forma protegida.</p>
 
 <p class="notice">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE. I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS.</p>
 <p class="notice">NO SOY UN ABOGADO LICENCIADO PARA EJERCER LA ABOGACÍA EN EL ESTADO DE FLORIDA, Y NO PUEDO DAR ASESORAMIENTO LEGAL NI ACEPTAR HONORARIOS POR ASESORAMIENTO LEGAL. NO ESTOY ACREDITADO PARA REPRESENTARLO EN ASUNTOS DE INMIGRACIÓN.</p>
@@ -261,7 +264,8 @@ $('send').addEventListener('click',()=>{
   selDay?'Fecha preferida: '+selDay:null,
   selTime?'Hora preferida: '+selTime+' hora del Este':null,
   $('f-name').value?'Nombre: '+$('f-name').value:null,
-  $('f-email').value?'Correo usado en el pago: '+$('f-email').value:null
+  $('f-email').value?'Correo usado en el pago: '+$('f-email').value:null,
+  'Noticias y ofertas (opcional): '+($('f-optin').checked?'SÍ':'NO')+' ('+new Date().toLocaleDateString('es-US',{timeZone:'America/New_York'})+')'
  ].filter(Boolean);
  window.open('https://wa.me/13057078504?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });
@@ -271,3 +275,4 @@ $('send').addEventListener('click',()=>{
 <script data-goatcounter="https://lstaxnotary.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
+

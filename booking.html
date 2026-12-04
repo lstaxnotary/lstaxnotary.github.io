@@ -41,6 +41,8 @@ h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
 .chip.sel small{color:var(--royal)}
 .tz{text-align:center;font-size:12px;color:var(--muted);margin:4px 0 10px}
 label.field{display:block;margin-bottom:14px}
+.optin{display:flex;gap:10px;align-items:flex-start;margin:6px 0 16px;font-size:13px;line-height:1.55;color:var(--muted)}
+.optin input{margin-top:3px;width:18px;height:18px;flex:none}
 label.field span{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
 input[type=text],input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff}
 .note-box{background:#fff7e6;border:1px solid #ecd9a8;border-radius:12px;padding:16px 20px;margin:22px 0;color:#4a3a12;font-size:14px}
@@ -90,12 +92,13 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="step">5 · Send your request</div>
 <label class="field"><span>Your name</span><input type="text" id="f-name" autocomplete="name"></label>
 <label class="field"><span>Email you used at payment</span><input type="email" id="f-email" autocomplete="email"></label>
+<label class="optin"><input type="checkbox" id="f-optin"><span>Optional: check this box to get occasional updates and offers from L &amp; S Tax and Notary Services about our other services (tax, notary, LLC, insurance education, and more). You can stop anytime by replying STOP to a text or clicking unsubscribe in an email. If you leave it unchecked, we will only use your contact information to answer this request.</span></label>
 <button class="cta" id="send">Send my appointment request on WhatsApp</button>
 <p class="alt">Prefer email? Write to <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> with the same details.</p>
-<p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. If we cannot offer your requested time, we will find someone to cover it or move the date with you. Cancel at least 2 hours ahead of the appointment: choose a refund or free reschedule. Cancel less than 2 hours ahead: the $25 deposit is forfeited. We verify your deposit payment before confirming. Do not send documents or sensitive details through WhatsApp.</p>
+<p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. If we cannot offer your requested time, we will find someone to cover it or move the date with you. Cancel at least 2 hours ahead of the appointment: choose a refund or free reschedule. Cancel less than 2 hours ahead: the $25 deposit is forfeited. We verify your deposit payment before confirming. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 </div>
 
-<p class="fineprint" id="pre-fineprint">By appointment. Do not send documents or sensitive details through WhatsApp.</p>
+<p class="fineprint" id="pre-fineprint">By appointment. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 
 <p class="notice">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE. I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS.</p>
 <p class="notice">NO SOY UN ABOGADO LICENCIADO PARA EJERCER LA ABOGACÍA EN EL ESTADO DE FLORIDA, Y NO PUEDO DAR ASESORAMIENTO LEGAL NI ACEPTAR HONORARIOS POR ASESORAMIENTO LEGAL. NO ESTOY ACREDITADO PARA REPRESENTARLO EN ASUNTOS DE INMIGRACIÓN.</p>
@@ -263,7 +266,8 @@ $('send').addEventListener('click',()=>{
   selDay?'Preferred date: '+selDay:null,
   selTime?'Preferred time: '+selTime+' ET':null,
   $('f-name').value?'Name: '+$('f-name').value:null,
-  $('f-email').value?'Email used at payment: '+$('f-email').value:null
+  $('f-email').value?'Email used at payment: '+$('f-email').value:null,
+  'Updates and offers opt-in: '+($('f-optin').checked?'YES':'NO')+' ('+new Date().toLocaleDateString('en-US',{timeZone:'America/New_York'})+')'
  ].filter(Boolean);
  window.open('https://wa.me/13057078504?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });
@@ -273,3 +277,4 @@ $('send').addEventListener('click',()=>{
 <script data-goatcounter="https://lstaxnotary.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
+

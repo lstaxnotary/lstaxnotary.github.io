@@ -63,7 +63,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="wrap">
 <header>
 <h1>Book your appointment</h1>
-<p class="sub">Choose what you need, pay the $25 deposit, then tell us your preferred date and time. We confirm every appointment personally.</p>
+<p class="sub">Choose what you need, pay the $25 booking credit, then tell us your preferred date and time. We confirm every appointment personally.</p>
 </header>
 <style>
 .ls-lead-card{background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:22px 22px 18px;margin:18px 0;box-shadow:0 8px 24px rgba(22,36,77,.08)}
@@ -72,7 +72,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 </style>
 <div class="ls-lead-card">
 <h2>Prefer we reach out first?</h2>
-<p class="sub2">Leave your details and the service you need. Luis contacts you personally, usually the same day. No deposit needed for this.</p>
+<p class="sub2">Leave your details and the service you need. Luis contacts you personally, usually the same day. No payment needed for this.</p>
 <script src="https://form.jotform.com/jsform/263377244576063"></script>
 </div>
 
@@ -87,13 +87,13 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="step">2 · Add to your appointment</div>
 <div id="addons"></div>
 
-<div class="step">3 · Pay your $25 deposit</div>
-<div class="note-box"><strong>Booking deposit: $25</strong>, credited toward your total. First-time clients get 5% off the final total on notary services. Cancel at least 2 hours before the appointment: get your $25 back if you no longer want the service, or reschedule for free and the deposit carries over to the new date. Cancel less than 2 hours before: the $25 deposit is not returned. Apple Pay, card, Cash App Pay, Klarna and bank accepted. Right after payment you will tell us your preferred date and time here. By paying the deposit you allow L &amp; S to charge the remaining balance to the same payment method after your service is completed.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pay the $25 deposit</a></div>
+<div class="step">3 · Pay your $25 booking credit</div>
+<div class="note-box"><strong>Booking credit: $25</strong>, applied to your total. If you cancel, you get the full $25 back. Apple Pay, card, Cash App Pay, Klarna and bank accepted. Right after payment you will tell us your preferred date and time here. By paying the booking credit you allow L &amp; S to charge the remaining balance to the same payment method after your service is completed.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pay the $25 booking credit</a></div>
 </div>
 </div>
 
 <div class="panel" id="panel-paid">
-<div class="paid-box"><strong>Thank you!</strong> Your $25 deposit is received and credited to your total. Now choose your preferred day and time below. Appointments are about 2 hours apart. Luis will text or email you to confirm the exact time and place. Bring a valid photo ID for every signer and your documents UNSIGNED. Full checklist: <a href="prepare.html">lstaxnotary.com/prepare</a></div>
+<div class="paid-box"><strong>Thank you!</strong> Your $25 booking credit is received and applied to your total. Now choose your preferred day and time below. Appointments are about 2 hours apart. Luis will text or email you to confirm the exact time and place. Bring a valid photo ID for every signer and your documents UNSIGNED. Full checklist: <a href="prepare.html">lstaxnotary.com/prepare</a></div>
 <div class="step">4 · Date and time</div>
 <div class="chips" id="days"></div>
 <div class="chips" id="times"></div>
@@ -106,7 +106,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <label class="optin"><input type="checkbox" id="f-optin"><span>Optional: check this box to get occasional updates and offers from L &amp; S Tax and Notary Services about our other services (tax, notary, LLC, insurance education, and more). You can stop anytime by replying STOP to a text or clicking unsubscribe in an email. If you leave it unchecked, we will only use your contact information to answer this request.</span></label>
 <button class="cta" id="send">Send my appointment request on WhatsApp</button>
 <p class="alt">Prefer email? Write to <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> with the same details.</p>
-<p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. Cancel at least 2 hours before the appointment: get your $25 back if you no longer want the service, or reschedule for free and the deposit carries over to the new date. Cancel less than 2 hours before: the $25 deposit is not returned. We verify your deposit payment before confirming. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
+<p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. If you cancel, you get the full $25 back. We verify your booking credit payment before confirming. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 </div>
 
 <p class="fineprint" id="pre-fineprint">By appointment. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
@@ -130,12 +130,12 @@ const SERVICES=[
  {id:'package-refi',name:'Refinance closing',price:'$250 mobile / $225 RON',short:'Refinance closing package',base:'The package price includes all closing services, travel, signing and notarizations. No travel, printing, scanning or per-certificate fees are added. The only extra is witnesses we provide, at $35 each.',addons:[['w1','Witness provided by us ($35)']]},
  {id:'package-cash',name:'Cash buyer closing',price:'$125 mobile only',short:'Cash buyer closing package',base:'Mobile package for a cash buyer closing. Includes all closing services, travel, signing and notarizations. No travel, printing, scanning or per-certificate fees are added. The only extra is witnesses we provide, at $35 each.',addons:[['w1','Witness provided by us ($35)']]},
 {id:'package',name:'Estate-planning document signing package',price:'$350 per package',
-  short:'Wills, powers of attorney, quit claim deeds and trusts.',
+  short:'Wills, powers of attorney, quitclaim deeds and trusts.',
   base:'The $350 package is all-inclusive except for witnesses at $35 each. It includes travel, printing from your file, signing, notarizations, scanning, and delivery of the completed documents.',
   addons:[['w1','Witness provided by us ($35)']]},
  {id:'immigration',name:'Immigration form help (Notary)',price:'$200',
   short:'Help completing the immigration forms you choose.',
-  base:'We help you complete the immigration forms you choose, using the information you provide. We are not attorneys: we cannot choose your forms, give legal advice, or represent you before any agency. The $200 price is flat; no discounts apply.',
+  base:'We help you complete the immigration forms you choose, using the information you provide. We are not attorneys: we cannot choose your forms, give legal advice, or represent you before any agency. The $200 price is flat.',
   addons:[]},
  {id:'reverse',name:'Reverse mortgage signing',price:'$325 reference',
   short:'Reference price for a mobile reverse-mortgage signing; confirm scope before booking.',
@@ -271,7 +271,7 @@ if(PAID){showPaid(true);}
 
 $('send').addEventListener('click',()=>{
  const lines=[
-  'Hello L & S, I paid the $25 deposit and would like to schedule my appointment.',
+  'Hello L & S, I paid the $25 booking credit and would like to schedule my appointment.',
   selSvc?'Service: '+selSvc.name+' ('+selSvc.price+')':null,
   savedAdds.length?'Add-ons: '+savedAdds.join(', '):null,
   selDay?'Preferred date: '+selDay:null,

@@ -70,24 +70,19 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 .ls-lead-card h2{margin:0 0 4px;font-size:20px;color:#16244d}
 .ls-lead-card p.sub2{margin:0 0 14px;color:#41507a;font-size:14px}
 </style>
-<div class="ls-lead-card">
-<h2>&iquest;Prefiere que le contactemos primero?</h2>
-<p class="sub2">D&eacute;jenos sus datos y el servicio que necesita. Luis le contacta personalmente, generalmente el mismo d&iacute;a. No necesita pago para esto.</p>
-<script src="https://form.jotform.com/jsform/263377244576063"></script>
-</div>
 
 
 <div id="pre-pay">
-<div class="step">1 · ¿Qué necesita?</div>
+<div class="step" id="step1">1 · ¿Qué necesita?</div>
 <div id="services"></div>
 <p class="err" id="err1">Elija primero el servicio que necesita.</p>
 
 <div class="panel" id="panel-details">
 <div class="summary" id="summary"></div>
-<div class="step">2 · Agregue a su cita</div>
+<div class="step" id="step2">2 · Agregue a su cita</div>
 <div id="addons"></div>
 
-<div class="step">3 · Pague su crédito de reserva de $25</div>
+<div class="step" id="step3">3 · Pague su crédito de reserva de $25</div>
 <div class="note-box"><strong>Crédito de reserva: $25</strong>, acreditado a su total. Si cancela, recibe el reembolso completo de los $25. Aceptamos Apple Pay, tarjeta, Cash App Pay, Klarna y banco. Justo después del pago, usted nos dirá su fecha y hora preferida aquí. Al pagar el crédito de reserva, usted permite que L &amp; S cargue el saldo restante al mismo método de pago una vez completado su servicio.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pague el crédito de reserva de $25</a></div>
 </div>
 </div>
@@ -109,6 +104,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <p class="fineprint">Solo con cita. Los horarios solicitados son solicitudes, nunca horarios garantizados. Haremos lo posible por ajustarnos a su horario preferido y lo confirmaremos personalmente. Las respuestas pueden tomar tiempo. Si cancela, recibe el reembolso completo de los $25. Verificamos el pago de su crédito de reserva antes de confirmar. Nunca envíe identificaciones, números de Seguro Social ni de tarjeta por WhatsApp ni por el chat del sitio web. Le diremos cómo enviar documentos de forma protegida.</p>
 </div>
 
+<div class="panel" id="panel-lead"><div class="step" id="lead-step">2 · Sus datos</div><label class="field"><span>Su nombre</span><input type="text" id="l-name" autocomplete="name" maxlength="80"></label><label class="field"><span>Teléfono o correo</span><input type="text" id="l-contact" autocomplete="email" maxlength="120"></label><label class="field"><span>¿Qué necesita? (opcional)</span><textarea id="l-msg" rows="3" maxlength="600" style="width:100%;font:inherit;padding:10px;border:1px solid #cbd5e3;border-radius:8px"></textarea></label><input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><label class="optin"><input type="checkbox" id="l-optin"><span id="l-optin-text"></span></label><p class="fineprint">Solo usamos sus datos para responder a esta solicitud. Nunca los compartimos. No envíe identificaciones, números de Seguro Social ni de tarjeta aquí.</p><button class="cta" id="l-send" type="button">Enviar mi solicitud</button><p class="alt" id="l-msgbox" role="status" style="font-weight:700"></p></div>
 <p class="fineprint" id="pre-fineprint">Solo con cita. Nunca envíe identificaciones, números de Seguro Social ni de tarjeta por WhatsApp ni por el chat del sitio web. Le diremos cómo enviar documentos de forma protegida.</p>
 
 <p class="notice">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE. I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS.</p>
@@ -165,6 +161,9 @@ const SERVICES=[
   short:'Preparación de declaraciones de impuestos corporativas y de negocio.',
   base:'Preparación de la declaración de impuestos corporativa o de negocio, con presentación electrónica federal y estatal. Apoyo todo el año, no solo en temporada de impuestos.',
   addons:[]},
+ {id:'credit',name:'Reparación de crédito',price:'se confirma antes de empezar',short:'Revise sus reportes de crédito y planifique los próximos pasos.',base:'Cuéntenos en qué necesita ayuda. Luis confirma con usted el alcance y el precio antes de empezar cualquier trabajo.',addons:[]},
+ {id:'life',name:'Educación sobre seguros de vida',price:'se confirma antes de empezar',short:'Educación en lenguaje claro sobre seguros de vida y anualidades.',base:'Una revisión de sus necesidades de seguro de vida y educación en lenguaje claro sobre seguros de vida, anualidades y protección familiar. Luis confirma los detalles con usted.',addons:[]},
+ {id:'funding',name:'Preparación para financiamiento de negocios',price:'se confirma antes de empezar',short:'Prepare los documentos de su negocio para el financiamiento.',base:'Si necesita ayuda para conseguir financiamiento para su negocio, le orientamos y le ayudamos a preparar sus documentos. Luis confirma con usted el alcance y el precio antes de empezar cualquier trabajo.',addons:[]},
  {id:'business',name:'Servicios de LLC y negocios',price:'LLC $300 · sitio web $599 · paquete combinado $999.99',
   short:'Trámites de LLC, creación de sitios web para negocios y paquete inicial combinado.',
   base:'Trámites de LLC en Florida: $300 total, incluidas las tarifas estatales requeridas. Creación de sitio web comercial: $599. Paquete inicial LLC + sitio web comercial: $999.99 una sola vez, incluye trámites de LLC en Florida y tarifas estatales requeridas, configuración de sitio web bilingüe, logotipo, perfiles comerciales, configuración inicial de dominio y correo comercial y SEO. El cliente paga suscripciones y renovaciones continuas.', addons:[]},
@@ -186,13 +185,16 @@ const $=id=>document.getElementById(id);
 const PAID=new URLSearchParams(location.search).get('paid')==='1';
 
 const svcBox=$('services');
-const SERVICE_MENU=SERVICES.filter(s=>!['llc','website','bundle'].includes(s.id));
-SERVICE_MENU.forEach(s=>{
+let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Agregue a su cita';
+const CONSULT=cid=>({id:'consult-'+cid,name:'Hable con nosotros primero',price:'Gratis, sin pago',short:'Cuéntenos qué necesita. Luis le contacta personalmente, generalmente el mismo día.',base:'No necesita pago. Envíe sus datos y Luis le contacta.',addons:[],free:true});
+const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
+function buildCards(list){
+list.forEach(s=>{
  const el=document.createElement('label');
  el.className='card';
  el.dataset.svcId=s.id;
  el.innerHTML='<span class="top"><strong>'+s.name+'</strong><span class="price">'+s.price+'</span></span><span class="desc">'+s.short+'</span>';
- el.addEventListener('click',()=>{
+ el.addEventListener('click',()=>{if(pickerActive){pickerActive=false;savedDet='';savedEst='';$('step2').textContent=STEP2;}
   svcBox.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));
   el.classList.add('sel');selSvc=s;$('err1').style.display='none';
   $('summary').innerHTML='<h3>'+s.name+' · '+s.price+'</h3><p>'+s.base+'</p>';
@@ -207,43 +209,114 @@ SERVICE_MENU.forEach(s=>{
   }else{
    ab.innerHTML='<p class="desc" style="margin-bottom:6px">Este servicio no tiene adicionales. Todo lo anterior está incluido en el precio indicado.</p>';
   }
-  $('panel-details').classList.add('open');
-  $('panel-details').scrollIntoView({behavior:'smooth',block:'start'});
+  applyMode(s);
  });
  svcBox.appendChild(el);
+});}
+
+const CATS=[
+ {id:'notary',name:'Notaría',desc:'Notaría móvil y en línea, cierres, apostillas, traducción',ids:['mobile','ron','package-buyer','package-seller','package-refi','package-cash','package','immigration','reverse','apostille','translation','facility','wedding']},
+ {id:'taxes',name:'Impuestos',desc:'Declaraciones personales y de negocio',ids:['tax-personal','tax-business']},
+ {id:'llc',name:'LLC y trámites de negocio',desc:'Trámites de LLC en Florida y el paquete de inicio',ids:['llc','bundle']},
+ {id:'website',name:'Diseño de sitios web',desc:'Un sitio web profesional para su negocio',ids:['website','bundle']},
+ {id:'credit',name:'Crédito y financiamiento',desc:'Entienda sus reportes de crédito y reciba orientación sobre financiamiento',ids:['credit','funding']},
+ {id:'life',name:'Educación sobre seguros de vida',desc:'Educación en lenguaje claro sobre seguros de vida y anualidades',ids:['life']}];
+const svcById=id=>SERVICES.find(x=>x.id===id);
+const QP=new URLSearchParams(location.search);
+const PRE=QP.get('svc'),CATQ=QP.get('cat');
+const clearChosen=()=>{selSvc=null;$('panel-details').classList.remove('open');$('panel-lead').classList.remove('open');};
+function showCats(){
+ clearChosen();svcBox.innerHTML='';$('step1').textContent='1 · ¿Qué necesita?';
+ CATS.forEach(c=>{const el=document.createElement('label');el.className='card';
+  el.innerHTML='<span class="top"><strong>'+c.name+'</strong></span><span class="desc">'+c.desc+'</span>';
+  el.addEventListener('click',()=>showCat(c.id));svcBox.appendChild(el);});
+}
+function showCat(id){
+ const cat=CATS.find(c=>c.id===id);if(!cat){showCats();return;}
+ window.curCat=id;clearChosen();svcBox.innerHTML='';$('step1').textContent='1 · '+cat.name;
+ buildCards([CONSULT(cat.id)].concat(cat.ids.map(svcById).filter(Boolean)));
+ const back=document.createElement('p');back.className='alt';back.innerHTML='<a href="#" id="chg-cat">← Elegir otra categoría</a>';
+ svcBox.insertBefore(back,svcBox.firstChild);
+ back.querySelector('a').addEventListener('click',e=>{e.preventDefault();showCats();});
+ 
+}
+{
+ let cid=CATQ&&CATS.find(c=>c.id===CATQ)?CATQ:null;
+ if(!cid&&PRE){const f=CATS.find(c=>c.ids.includes(PRE));if(f)cid=f.id;}
+ if(cid)showCat(cid);else showCats();
+ if(PRE){const c=svcBox.querySelector('.card[data-svc-id="'+PRE+'"]');if(c)c.click();}
+ const DET=(QP.get('d')||'').slice(0,400),EST=(QP.get('est')||'').slice(0,60);
+ if(DET&&selSvc){
+  savedDet=DET;savedEst=EST;pickerActive=true;$('step2').textContent='2 · Su estimado';
+  const box=document.createElement('div');box.className='note-box';
+  const st=document.createElement('strong');st.textContent='Estimado de la página del servicio'+': '+EST;
+  box.appendChild(st);box.appendChild(document.createElement('br'));box.appendChild(document.createTextNode(DET));
+  $('addons').innerHTML='';$('addons').appendChild(box);
+ }
+}
+
+
+const LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbxavjKp1cQehp6beMSnLf82E1CnNjY_7vx-eiueF8eDtk5DI612iCSuApKcOZkv-4sVJw/exec';/* set to the Google Apps Script web app URL when the form is connected */
+function applyMode(s){
+ const free=isFree(s);
+ ['step2','addons','step3'].forEach(i=>{$(i).style.display=free?'none':'';});
+ $('pay-btn').parentElement.style.display=free?'none':'';$('summary').style.display=free?'none':'';
+ $('panel-details').classList.add('open');
+ $('panel-lead').classList.toggle('open',free);
+ $('l-msgbox').textContent='';
+ const target=free?$('panel-lead'):$('panel-details');
+ target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('l-optin-text').textContent=(document.querySelector('label.optin span')||{}).textContent||'';
+async function sendLead(p){
+ if(!LEAD_ENDPOINT)return {ok:false,preview:true};
+ await fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+ return {ok:true};
+}
+$('l-send').addEventListener('click',async()=>{
+ const box=$('l-msgbox'),name=$('l-name').value.trim(),contact=$('l-contact').value.trim();
+ if($('l-hp').value){box.textContent='Gracias. Luis le contactará personalmente, generalmente el mismo día.';return;}
+ if(!name||!contact){box.textContent='Escriba su nombre y un teléfono o correo.';return;}
+ try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Espere un momento antes de enviar de nuevo.';return;}}catch(e){}
+ const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,lang:'es',sent_at:new Date().toISOString()};
+ $('l-send').disabled=true;
+ try{const r=await sendLead(p);box.textContent=r.preview?'Solo vista previa: este formulario aún no está conectado, así que no se envió nada.':'Gracias. Luis le contactará personalmente, generalmente el mismo día.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-contact').value='';$('l-msg').value='';}}
+ catch(e){box.textContent='Algo salió mal. Inténtelo de nuevo.';}
+ $('l-send').disabled=false;
 });
-
-const PRE=new URLSearchParams(location.search).get('svc');
-if(PRE){const c=svcBox.querySelector('.card[data-svc-id="'+PRE+'"]');if(c)c.click();}
-
 $('pay-btn').addEventListener('click',()=>{
  try{
-  localStorage.setItem('lsBook',JSON.stringify({svc:selSvc?selSvc.id:null,adds:[...document.querySelectorAll('#addons input:checked')].map(a=>a.value),lang:'es'}));
+  localStorage.setItem('lsBook',JSON.stringify({svc:selSvc?selSvc.id:null,adds:[...document.querySelectorAll('#addons input:checked')].map(a=>a.value),det:savedDet,est:savedEst,lang:'es'}));
  }catch(e){}
 });
 
+function etNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return {dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),min:(+g('hour')%24)*60+(+g('minute'))};}
+function slotMin(t){const m=t.match(/(\d+):(\d+) (AM|PM)/);return (+m[1]%12+(m[3]==='PM'?12:0))*60+(+m[2]);}
+function futureSlots(dow,list,today){if(!today)return list;const n=etNow();return list.filter(t=>slotMin(t)>n.min+60);}
+const SL_MT=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM'],SL_ON=['7:00 AM','9:00 AM','11:00 AM'];
 const daysBox=$('days');
 const wd=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const mo=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 for(let i=0;i<7;i++){
  const d=new Date();d.setDate(d.getDate()+i);
+ if(i===0){const n=etNow();if(!futureSlots(n.dow,(n.dow===1||n.dow===2)?SL_MT:SL_ON,true).length)continue;}
  const top=i===0?'Hoy':(i===1?'Mañana':wd[d.getDay()]);
  const b=document.createElement('button');b.className='chip';b.type='button';
  b.innerHTML='<small>'+top+'</small>'+mo[d.getMonth()]+' '+d.getDate();
  b.dataset.val=wd[d.getDay()]+', '+d.getDate()+' de '+mo[d.getMonth()]+' de '+d.getFullYear();
- b.addEventListener('click',()=>{daysBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selDay=b.dataset.val;renderTimes(d.getDay());});
+ b.addEventListener('click',()=>{daysBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selDay=b.dataset.val;renderTimes(i===0?etNow().dow:d.getDay(),i===0);});
  daysBox.appendChild(b);
 }
 const timesBox=$('times');
 const SLOTS_MT=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM'];
 const SLOTS_ONLINE=['7:00 AM','9:00 AM','11:00 AM'];
-function renderTimes(dow){
+function renderTimes(dow,today){
  timesBox.innerHTML='';selTime=null;
  const note=$('time-note');
  if(dow===null){note.textContent='Primero elija un día.';return;}
  const mt=(dow===1||dow===2);
  note.textContent=mt?'':'Solo citas en línea este día.';
- (mt?SLOTS_MT:SLOTS_ONLINE).forEach(t=>{
+ futureSlots(dow,(mt?SLOTS_MT:SLOTS_ONLINE),today).forEach(t=>{
   const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;
   b.addEventListener('click',()=>{timesBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selTime=t;});
   timesBox.appendChild(b);
@@ -257,7 +330,7 @@ function showPaid(restore){
   try{
    const saved=JSON.parse(localStorage.getItem('lsBook')||'null');
    if(saved&&saved.svc){selSvc=SERVICES.find(s=>s.id===saved.svc)||null;}
-   if(saved&&saved.adds){savedAdds=saved.adds;}
+   if(saved&&saved.adds){savedAdds=saved.adds;}if(saved&&saved.det){savedDet=saved.det;savedEst=saved.est||'';}
   }catch(e){}
  }
  $('pre-pay').style.display='none';
@@ -272,6 +345,8 @@ $('send').addEventListener('click',()=>{
   'Hola L & S, pagué el crédito de reserva de $25 y quisiera programar mi cita.',
   selSvc?'Servicio: '+selSvc.name+' ('+selSvc.price+')':null,
   savedAdds.length?'Adicionales: '+savedAdds.join(', '):null,
+  savedEst?'Estimado de la página del servicio: '+savedEst:null,
+  savedDet?'Detalles: '+savedDet:null,
   selDay?'Fecha preferida: '+selDay:null,
   selTime?'Hora preferida: '+selTime+' hora del Este':null,
   $('f-name').value?'Nombre: '+$('f-name').value:null,

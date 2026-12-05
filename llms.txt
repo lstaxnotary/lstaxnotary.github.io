@@ -12,29 +12,25 @@ L & S Tax and Notary Services LLC is a Florida limited liability company based i
 - Licensed, bonded and insured Florida notary, commission HH 790945
 - L & S is not a law firm and does not give legal advice or select documents for clients; LLC and business paperwork help is clerical only, using the client's written information
 - Life insurance and credit content is educational and does not promise any score or outcome
-- A $25 deposit is collected to book notary appointments; see the booking page for details
+- Paid services use a $25 booking credit that is applied to the total and fully refunded if the client cancels; consultation requests and credit, funding and life insurance education requests are free to submit; see the booking page for details
 
 ## Services (English)
 
-- [Notary services](notary.html): mobile notary, remote online notarization and loan signing agent
+- [Notary services](notary.html): mobile notary, remote online notarization, loan signing agent and wedding officiant
 - [Tax preparation](taxes.html): individual tax return preparation
 - [LLC & business paperwork](business-paperwork.html): clerical help with Florida business filings, not legal advice
-- [Wedding officiant](wedding-officiant.html): wedding ceremony officiant services
 - [Life insurance education](life-insurance.html): life, annuity and family coverage education
 - [Website design](website-design.html): professional websites for small businesses
-- [Credit education](credit-repair.html): understanding credit reports and fixing errors
-- [Business funding](business-funding.html): understanding options and preparing to apply
+- [Credit and funding](credit-funding.html): understanding credit reports and guidance on business funding
 
 ## Servicios en español
 
-- [Notaría](notary-es.html): notario móvil, notarización remota en línea y firma de préstamos
+- [Notaría](notary-es.html): notario móvil, notarización remota en línea, firma de préstamos y oficiante de bodas
 - [Impuestos](impuestos.html): preparación de declaraciones individuales
 - [LLC y trámites de negocios](documentos-negocio.html)
-- [Oficiante de bodas](oficiante-bodas.html)
 - [Seguro de vida](seguro-vida.html)
 - [Diseño web](diseno-web.html)
-- [Crédito](reparacion-credito.html)
-- [Financiamiento para negocios](financiamiento-negocios.html)
+- [Crédito y financiamiento](credito-financiamiento.html)
 
 ## Booking and policies
 

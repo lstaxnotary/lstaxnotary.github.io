@@ -70,24 +70,19 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 .ls-lead-card h2{margin:0 0 4px;font-size:20px;color:#16244d}
 .ls-lead-card p.sub2{margin:0 0 14px;color:#41507a;font-size:14px}
 </style>
-<div class="ls-lead-card">
-<h2>Prefer we reach out first?</h2>
-<p class="sub2">Leave your details and the service you need. Luis contacts you personally, usually the same day. No payment needed for this.</p>
-<script src="https://form.jotform.com/jsform/263377244576063"></script>
-</div>
 
 
 <div id="pre-pay">
-<div class="step">1 · What do you need?</div>
+<div class="step" id="step1">1 · What do you need?</div>
 <div id="services"></div>
 <p class="err" id="err1">Please choose what you need first.</p>
 
 <div class="panel" id="panel-details">
 <div class="summary" id="summary"></div>
-<div class="step">2 · Add to your appointment</div>
+<div class="step" id="step2">2 · Add to your appointment</div>
 <div id="addons"></div>
 
-<div class="step">3 · Pay your $25 booking credit</div>
+<div class="step" id="step3">3 · Pay your $25 booking credit</div>
 <div class="note-box"><strong>Booking credit: $25</strong>, applied to your total. If you cancel, you get the full $25 back. Apple Pay, card, Cash App Pay, Klarna and bank accepted. Right after payment you will tell us your preferred date and time here. By paying the booking credit you allow L &amp; S to charge the remaining balance to the same payment method after your service is completed.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pay the $25 booking credit</a></div>
 </div>
 </div>
@@ -109,6 +104,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. If you cancel, you get the full $25 back. We verify your booking credit payment before confirming. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 </div>
 
+<div class="panel" id="panel-lead"><div class="step" id="lead-step">2 · Your details</div><label class="field"><span>Your name</span><input type="text" id="l-name" autocomplete="name" maxlength="80"></label><label class="field"><span>Phone or email</span><input type="text" id="l-contact" autocomplete="email" maxlength="120"></label><label class="field"><span>What do you need? (optional)</span><textarea id="l-msg" rows="3" maxlength="600" style="width:100%;font:inherit;padding:10px;border:1px solid #cbd5e3;border-radius:8px"></textarea></label><input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><label class="optin"><input type="checkbox" id="l-optin"><span id="l-optin-text"></span></label><p class="fineprint">We only use your details to answer this request. We never share them. Do not send IDs, Social Security numbers or card numbers here.</p><button class="cta" id="l-send" type="button">Send my request</button><p class="alt" id="l-msgbox" role="status" style="font-weight:700"></p></div>
 <p class="fineprint" id="pre-fineprint">By appointment. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 
 <p class="notice">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE. I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS.</p>
@@ -165,6 +161,9 @@ const SERVICES=[
   short:'Corporate and business tax return preparation.',
   base:'Corporate or business tax return preparation, with federal and state e-filing. Year-round support, not just tax season.',
   addons:[]},
+ {id:'credit',name:'Credit repair',price:'confirmed before any work',short:'Review your credit reports and plan next steps.',base:'Tell us what you need help with. Luis confirms the scope and the price with you before any work starts.',addons:[]},
+ {id:'life',name:'Life insurance education',price:'confirmed before any work',short:'Plain-language education on life insurance and annuities.',base:'A review of your life insurance needs and plain-language education on life insurance, annuity and family protection options. Luis confirms the details with you.',addons:[]},
+ {id:'funding',name:'Business funding preparation',price:'confirmed before any work',short:'Get your business paperwork ready for funding.',base:'If you need help getting funding for your business, we help guide you and get your paperwork ready. Luis confirms the scope and the price with you before any work starts.',addons:[]},
  {id:'business',name:'LLC and business services',price:'LLC $300 · website $599 · bundle $999.99',
   short:'LLC paperwork, business website creation, and the combined startup bundle.',
   base:'Florida LLC paperwork: $300 total including required state filing fees. Business website creation: $599. LLC + business website startup bundle: $999.99 one time, including Florida LLC paperwork and required state fees, bilingual website setup, logo, business-listing setup, initial domain/business-email setup and SEO. Ongoing subscriptions and renewals are paid by the client.',
@@ -187,13 +186,16 @@ const $=id=>document.getElementById(id);
 const PAID=new URLSearchParams(location.search).get('paid')==='1';
 
 const svcBox=$('services');
-const SERVICE_MENU=SERVICES.filter(s=>!['llc','website','bundle'].includes(s.id));
-SERVICE_MENU.forEach(s=>{
+let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Add to your appointment';
+const CONSULT=cid=>({id:'consult-'+cid,name:'Talk to us first',price:'Free, no payment',short:'Tell us what you need. Luis contacts you personally, usually the same day.',base:'No payment needed. Send your details and Luis contacts you.',addons:[],free:true});
+const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
+function buildCards(list){
+list.forEach(s=>{
  const el=document.createElement('label');
  el.className='card';
  el.dataset.svcId=s.id;
  el.innerHTML='<span class="top"><strong>'+s.name+'</strong><span class="price">'+s.price+'</span></span><span class="desc">'+s.short+'</span>';
- el.addEventListener('click',()=>{
+ el.addEventListener('click',()=>{if(pickerActive){pickerActive=false;savedDet='';savedEst='';$('step2').textContent=STEP2;}
   svcBox.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));
   el.classList.add('sel');selSvc=s;$('err1').style.display='none';
   $('summary').innerHTML='<h3>'+s.name+' · '+s.price+'</h3><p>'+s.base+'</p>';
@@ -208,43 +210,114 @@ SERVICE_MENU.forEach(s=>{
   }else{
    ab.innerHTML='<p class="desc" style="margin-bottom:6px">No add-ons for this service. Everything above is included in the quoted price.</p>';
   }
-  $('panel-details').classList.add('open');
-  $('panel-details').scrollIntoView({behavior:'smooth',block:'start'});
+  applyMode(s);
  });
  svcBox.appendChild(el);
+});}
+
+const CATS=[
+ {id:'notary',name:'Notary',desc:'Mobile and online notary, closings, apostille, translation',ids:['mobile','ron','package-buyer','package-seller','package-refi','package-cash','package','immigration','reverse','apostille','translation','facility','wedding']},
+ {id:'taxes',name:'Taxes',desc:'Personal and business tax returns',ids:['tax-personal','tax-business']},
+ {id:'llc',name:'LLC and business paperwork',desc:'Florida LLC paperwork and the startup bundle',ids:['llc','bundle']},
+ {id:'website',name:'Website design',desc:'A professional website for your business',ids:['website','bundle']},
+ {id:'credit',name:'Credit and funding',desc:'Understand your credit reports and get guidance on funding',ids:['credit','funding']},
+ {id:'life',name:'Life insurance education',desc:'Plain-language education on life insurance and annuities',ids:['life']}];
+const svcById=id=>SERVICES.find(x=>x.id===id);
+const QP=new URLSearchParams(location.search);
+const PRE=QP.get('svc'),CATQ=QP.get('cat');
+const clearChosen=()=>{selSvc=null;$('panel-details').classList.remove('open');$('panel-lead').classList.remove('open');};
+function showCats(){
+ clearChosen();svcBox.innerHTML='';$('step1').textContent='1 · What do you need?';
+ CATS.forEach(c=>{const el=document.createElement('label');el.className='card';
+  el.innerHTML='<span class="top"><strong>'+c.name+'</strong></span><span class="desc">'+c.desc+'</span>';
+  el.addEventListener('click',()=>showCat(c.id));svcBox.appendChild(el);});
+}
+function showCat(id){
+ const cat=CATS.find(c=>c.id===id);if(!cat){showCats();return;}
+ window.curCat=id;clearChosen();svcBox.innerHTML='';$('step1').textContent='1 · '+cat.name;
+ buildCards([CONSULT(cat.id)].concat(cat.ids.map(svcById).filter(Boolean)));
+ const back=document.createElement('p');back.className='alt';back.innerHTML='<a href="#" id="chg-cat">← Choose a different category</a>';
+ svcBox.insertBefore(back,svcBox.firstChild);
+ back.querySelector('a').addEventListener('click',e=>{e.preventDefault();showCats();});
+ 
+}
+{
+ let cid=CATQ&&CATS.find(c=>c.id===CATQ)?CATQ:null;
+ if(!cid&&PRE){const f=CATS.find(c=>c.ids.includes(PRE));if(f)cid=f.id;}
+ if(cid)showCat(cid);else showCats();
+ if(PRE){const c=svcBox.querySelector('.card[data-svc-id="'+PRE+'"]');if(c)c.click();}
+ const DET=(QP.get('d')||'').slice(0,400),EST=(QP.get('est')||'').slice(0,60);
+ if(DET&&selSvc){
+  savedDet=DET;savedEst=EST;pickerActive=true;$('step2').textContent='2 · Your estimate';
+  const box=document.createElement('div');box.className='note-box';
+  const st=document.createElement('strong');st.textContent='Estimate from the service page'+': '+EST;
+  box.appendChild(st);box.appendChild(document.createElement('br'));box.appendChild(document.createTextNode(DET));
+  $('addons').innerHTML='';$('addons').appendChild(box);
+ }
+}
+
+
+const LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbxavjKp1cQehp6beMSnLf82E1CnNjY_7vx-eiueF8eDtk5DI612iCSuApKcOZkv-4sVJw/exec';/* set to the Google Apps Script web app URL when the form is connected */
+function applyMode(s){
+ const free=isFree(s);
+ ['step2','addons','step3'].forEach(i=>{$(i).style.display=free?'none':'';});
+ $('pay-btn').parentElement.style.display=free?'none':'';$('summary').style.display=free?'none':'';
+ $('panel-details').classList.add('open');
+ $('panel-lead').classList.toggle('open',free);
+ $('l-msgbox').textContent='';
+ const target=free?$('panel-lead'):$('panel-details');
+ target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('l-optin-text').textContent=(document.querySelector('label.optin span')||{}).textContent||'';
+async function sendLead(p){
+ if(!LEAD_ENDPOINT)return {ok:false,preview:true};
+ await fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+ return {ok:true};
+}
+$('l-send').addEventListener('click',async()=>{
+ const box=$('l-msgbox'),name=$('l-name').value.trim(),contact=$('l-contact').value.trim();
+ if($('l-hp').value){box.textContent='Thank you. Luis will contact you personally, usually the same day.';return;}
+ if(!name||!contact){box.textContent='Please enter your name and a phone or email.';return;}
+ try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Please wait a moment before sending again.';return;}}catch(e){}
+ const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,lang:'en',sent_at:new Date().toISOString()};
+ $('l-send').disabled=true;
+ try{const r=await sendLead(p);box.textContent=r.preview?'Preview only: this form is not connected yet, so nothing was sent.':'Thank you. Luis will contact you personally, usually the same day.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-contact').value='';$('l-msg').value='';}}
+ catch(e){box.textContent='Something went wrong. Please try again.';}
+ $('l-send').disabled=false;
 });
-
-const PRE=new URLSearchParams(location.search).get('svc');
-if(PRE){const c=svcBox.querySelector('.card[data-svc-id="'+PRE+'"]');if(c)c.click();}
-
 $('pay-btn').addEventListener('click',()=>{
  try{
-  localStorage.setItem('lsBook',JSON.stringify({svc:selSvc?selSvc.id:null,adds:[...document.querySelectorAll('#addons input:checked')].map(a=>a.value),lang:'en'}));
+  localStorage.setItem('lsBook',JSON.stringify({svc:selSvc?selSvc.id:null,adds:[...document.querySelectorAll('#addons input:checked')].map(a=>a.value),det:savedDet,est:savedEst,lang:'en'}));
  }catch(e){}
 });
 
+function etNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return {dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),min:(+g('hour')%24)*60+(+g('minute'))};}
+function slotMin(t){const m=t.match(/(\d+):(\d+) (AM|PM)/);return (+m[1]%12+(m[3]==='PM'?12:0))*60+(+m[2]);}
+function futureSlots(dow,list,today){if(!today)return list;const n=etNow();return list.filter(t=>slotMin(t)>n.min+60);}
+const SL_MT=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM'],SL_ON=['7:00 AM','9:00 AM','11:00 AM'];
 const daysBox=$('days');
 const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 for(let i=0;i<7;i++){
  const d=new Date();d.setDate(d.getDate()+i);
+ if(i===0){const n=etNow();if(!futureSlots(n.dow,(n.dow===1||n.dow===2)?SL_MT:SL_ON,true).length)continue;}
  const top=i===0?'Today':(i===1?'Tomorrow':wd[d.getDay()]);
  const b=document.createElement('button');b.className='chip';b.type='button';
  b.innerHTML='<small>'+top+'</small>'+mo[d.getMonth()]+' '+d.getDate();
  b.dataset.val=wd[d.getDay()]+', '+mo[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
- b.addEventListener('click',()=>{daysBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selDay=b.dataset.val;renderTimes(d.getDay());});
+ b.addEventListener('click',()=>{daysBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selDay=b.dataset.val;renderTimes(i===0?etNow().dow:d.getDay(),i===0);});
  daysBox.appendChild(b);
 }
 const timesBox=$('times');
 const SLOTS_MT=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM'];
 const SLOTS_ONLINE=['7:00 AM','9:00 AM','11:00 AM'];
-function renderTimes(dow){
+function renderTimes(dow,today){
  timesBox.innerHTML='';selTime=null;
  const note=$('time-note');
  if(dow===null){note.textContent='Pick a day first.';return;}
  const mt=(dow===1||dow===2);
  note.textContent=mt?'':'Online appointments only on this day.';
- (mt?SLOTS_MT:SLOTS_ONLINE).forEach(t=>{
+ futureSlots(dow,(mt?SLOTS_MT:SLOTS_ONLINE),today).forEach(t=>{
   const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;
   b.addEventListener('click',()=>{timesBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selTime=t;});
   timesBox.appendChild(b);
@@ -259,7 +332,7 @@ function showPaid(restore){
    const saved=JSON.parse(localStorage.getItem('lsBook')||'null');
    if(saved&&saved.lang==='es'){location.replace('booking-es.html?paid=1');return;}
    if(saved&&saved.svc){selSvc=SERVICES.find(s=>s.id===saved.svc)||null;}
-   if(saved&&saved.adds){savedAdds=saved.adds;}
+   if(saved&&saved.adds){savedAdds=saved.adds;}if(saved&&saved.det){savedDet=saved.det;savedEst=saved.est||'';}
   }catch(e){}
  }
  $('pre-pay').style.display='none';
@@ -274,6 +347,8 @@ $('send').addEventListener('click',()=>{
   'Hello L & S, I paid the $25 booking credit and would like to schedule my appointment.',
   selSvc?'Service: '+selSvc.name+' ('+selSvc.price+')':null,
   savedAdds.length?'Add-ons: '+savedAdds.join(', '):null,
+  savedEst?'Estimate from the service page: '+savedEst:null,
+  savedDet?'Details: '+savedDet:null,
   selDay?'Preferred date: '+selDay:null,
   selTime?'Preferred time: '+selTime+' ET':null,
   $('f-name').value?'Name: '+$('f-name').value:null,

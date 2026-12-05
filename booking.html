@@ -104,7 +104,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. If you cancel, you get the full $25 back. We verify your booking credit payment before confirming. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 </div>
 
-<div class="panel" id="panel-lead"><div class="step" id="lead-step">2 · Your details</div><label class="field"><span>Your name</span><input type="text" id="l-name" autocomplete="name" maxlength="80"></label><label class="field" style="display:none"><span>x</span><input type="text" id="l-contact" autocomplete="email" maxlength="120"></label><label class="field"><span>What do you need? (optional)</span><textarea id="l-msg" rows="3" maxlength="600" style="width:100%;font:inherit;padding:10px;border:1px solid #cbd5e3;border-radius:8px"></textarea></label><input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><label class="optin" style="display:none"><input type="checkbox" id="l-optin"><span id="l-optin-text"></span></label><p class="fineprint">We never store your details on this site. Do not send IDs, Social Security numbers or card numbers.</p><button class="cta" id="l-send" type="button" style="display:none">Send my request</button><a class="cta" id="l-wa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Message us on WhatsApp</a><p class="alt"><a id="l-mail" href="#">Email us instead</a></p><p class="alt" id="l-msgbox" role="status" style="font-weight:700"></p></div>
+<div class="panel" id="panel-lead"><div class="step" id="lead-step">2 · Your details</div><label class="field"><span>Your name</span><input type="text" id="l-name" autocomplete="name" maxlength="80"></label><label class="field"><span>Phone or email</span><input type="text" id="l-contact" autocomplete="email" maxlength="120"></label><label class="field"><span>What do you need? (optional)</span><textarea id="l-msg" rows="3" maxlength="600" style="width:100%;font:inherit;padding:10px;border:1px solid #cbd5e3;border-radius:8px"></textarea></label><input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><label class="optin"><input type="checkbox" id="l-optin"><span id="l-optin-text"></span></label><p class="fineprint">We only use your details to answer this request, and we never share them. Requests reach us by email through the Web3Forms service. Do not send IDs, Social Security numbers or card numbers.</p><button class="cta" id="l-send" type="button">Send my request</button><a class="cta" id="l-wa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Message us on WhatsApp</a><p class="alt"><a id="l-mail" href="#">Email us instead</a></p><p class="alt" id="l-msgbox" role="status" style="font-weight:700"></p></div>
 <p class="fineprint" id="pre-fineprint">By appointment. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 
 <p class="notice">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE. I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS.</p>
@@ -257,7 +257,6 @@ function showCat(id){
 }
 
 
-const LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbxavjKp1cQehp6beMSnLf82E1CnNjY_7vx-eiueF8eDtk5DI612iCSuApKcOZkv-4sVJw/exec';/* set to the Google Apps Script web app URL when the form is connected */
 function applyMode(s){
  const free=isFree(s);
  ['step2','addons','step3'].forEach(i=>{$(i).style.display=free?'none':'';});
@@ -270,8 +269,9 @@ function applyMode(s){
 }
 document.getElementById('l-optin-text').textContent=(document.querySelector('label.optin span')||{}).textContent||'';
 async function sendLead(p){
- if(!LEAD_ENDPOINT)return {ok:false,preview:true};
- await fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+(p.service||'General')+' (EN)',from_name:'L & S website',name:p.name,contact:p.contact,service:p.service,language:p.lang,message:p.message||'(none)',updates_ok:p.optin?'yes':'no',botcheck:''})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||!j.success)throw new Error('send failed');
  return {ok:true};
 }
 $('l-send').addEventListener('click',async()=>{
@@ -282,7 +282,7 @@ $('l-send').addEventListener('click',async()=>{
  const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,lang:'en',sent_at:new Date().toISOString()};
  $('l-send').disabled=true;
  try{const r=await sendLead(p);box.textContent=r.preview?'Preview only: this form is not connected yet, so nothing was sent.':'Thank you. Luis will contact you personally, usually the same day.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-contact').value='';$('l-msg').value='';}}
- catch(e){box.textContent='Something went wrong. Please try again.';}
+ catch(e){box.textContent='We could not send that. Please use the WhatsApp button below or email info@lstaxnotary.com.';}
  $('l-send').disabled=false;
 });
 $('pay-btn').addEventListener('click',()=>{

@@ -86,13 +86,13 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 </div>
 
 <div class="panel" id="panel-paid">
-<div class="paid-box">Elija su día y hora preferidos abajo. Las citas tienen unas 2 horas de separación. Luis le escribirá por texto o correo para confirmar la hora y el lugar exactos. Traiga una identificación oficial con foto vigente de cada firmante y sus documentos SIN FIRMAR. Lista completa: <a href="prepare.html?lang=es">lstaxnotary.com/prepare</a></div>
+<div class="paid-box">Elija su día y hora preferidos abajo. Las citas tienen unas 2 horas de separación. Le escribiremos por texto o correo para confirmar la hora y el lugar exactos. Traiga una identificación oficial con foto vigente de cada firmante y sus documentos SIN FIRMAR. Lista completa: <a href="prepare.html?lang=es">lstaxnotary.com/prepare</a></div>
 <div class="step">3 · Fecha y hora</div>
 <div class="chips" id="days"></div>
 <div class="chips" id="times"></div>
 <p class="tz" id="time-note" style="font-weight:700;color:#1f5fd2"></p>
-<p class="tz">Elija el día y luego la hora. Las citas tienen unas 2 horas de separación. Lunes y martes: de 8 AM a 8 PM, en persona o en línea. Los demás días: solo en línea, de 7 AM a 12 PM. Todas las horas son de la costa este (ET). Su selección es una solicitud; Luis le confirma la hora exacta.</p>
-<p class="tz">¿Necesita un horario tarde o urgente? Lunes y martes de 11 PM a 3 AM, o después de las 10 PM otros días (en línea o móvil), puede ser posible por solicitud. Cuéntenos qué necesita y cuánto tiempo tomará. No está garantizado; Luis lo confirma.</p>
+<p class="tz">Elija el día y luego la hora. Las citas tienen unas 2 horas de separación. Lunes y martes: de 8 AM a 8 PM, en persona o en línea. Los demás días: solo en línea, de 7 AM a 12 PM. Todas las horas son de la costa este (ET). Su selección es una solicitud; le confirmamos la hora exacta.</p>
+<p class="tz">¿Necesita un horario tarde o urgente? Lunes y martes de 11 PM a 3 AM, o después de las 10 PM otros días (en línea o móvil), puede ser posible por solicitud. Cuéntenos qué necesita y cuánto tiempo tomará. No está garantizado; lo confirmamos.</p>
 <div class="step">4 · Envíe su solicitud</div>
 <label class="field"><span>Su nombre</span><input type="text" id="f-name" autocomplete="name"></label>
 <label class="field"><span>Correo electrónico</span><input type="email" id="f-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Teléfono</span><input type="tel" id="f-phone" required autocomplete="tel" maxlength="40"></label><input type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
@@ -159,9 +159,9 @@ const SERVICES=[
   short:'Preparación de declaraciones de impuestos corporativas y de negocio.',
   base:'Preparación de la declaración de impuestos corporativa o de negocio, con presentación electrónica federal y estatal. Apoyo todo el año, no solo en temporada de impuestos.',
   addons:[]},
- {id:'credit',name:'Reparación de crédito',price:'se confirma antes de empezar',short:'Revise sus reportes de crédito y planifique los próximos pasos.',base:'Cuéntenos en qué necesita ayuda. Luis confirma con usted el alcance y el precio antes de empezar cualquier trabajo.',addons:[]},
- {id:'life',name:'Educación sobre seguros de vida',price:'se confirma antes de empezar',short:'Educación en lenguaje claro sobre seguros de vida y anualidades.',base:'Una revisión de sus necesidades de seguro de vida y educación en lenguaje claro sobre seguros de vida, anualidades y protección familiar. Luis confirma los detalles con usted.',addons:[]},
- {id:'funding',name:'Preparación para financiamiento de negocios',price:'se confirma antes de empezar',short:'Prepare los documentos de su negocio para el financiamiento.',base:'Si necesita ayuda para conseguir financiamiento para su negocio, le orientamos y le ayudamos a preparar sus documentos. Luis confirma con usted el alcance y el precio antes de empezar cualquier trabajo.',addons:[]},
+ {id:'credit',name:'Reparación de crédito',price:'se confirma antes de empezar',short:'Revise sus reportes de crédito y planifique los próximos pasos.',base:'Cuéntenos en qué necesita ayuda. Confirmamos con usted el alcance y el precio antes de empezar cualquier trabajo.',addons:[]},
+ {id:'life',name:'Educación sobre seguros de vida',price:'se confirma antes de empezar',short:'Educación en lenguaje claro sobre seguros de vida y anualidades.',base:'Una revisión de sus necesidades de seguro de vida y educación en lenguaje claro sobre seguros de vida, anualidades y protección familiar. Confirmamos los detalles con usted.',addons:[]},
+ {id:'funding',name:'Preparación para financiamiento de negocios',price:'se confirma antes de empezar',short:'Prepare los documentos de su negocio para el financiamiento.',base:'Si necesita ayuda para conseguir financiamiento para su negocio, le orientamos y le ayudamos a preparar sus documentos. Confirmamos con usted el alcance y el precio antes de empezar cualquier trabajo.',addons:[]},
  {id:'business',name:'Servicios de LLC y negocios',price:'LLC $300 · sitio web $599 · paquete combinado $999.99',
   short:'Trámites de LLC, creación de sitios web para negocios y paquete inicial combinado.',
   base:'Trámites de LLC en Florida: $300 total, incluidas las tarifas estatales requeridas. Creación de sitio web comercial: $599. Paquete inicial LLC + sitio web comercial: $999.99 una sola vez, incluye trámites de LLC en Florida y tarifas estatales requeridas, configuración de sitio web bilingüe, logotipo, perfiles comerciales, configuración inicial de dominio y correo comercial y SEO. El cliente paga suscripciones y renovaciones continuas.', addons:[]},
@@ -183,7 +183,7 @@ const $=id=>document.getElementById(id);
 
 const svcBox=$('services');
 let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Agregue a su cita';
-const CONSULT=cid=>({id:'consult-'+cid,name:'Hable con nosotros primero',price:'Gratis, sin pago',short:'Cuéntenos qué necesita. Luis le contacta personalmente lo antes posible.',base:'No necesita pago. Envíe sus datos y Luis le contacta.',addons:[],free:true});
+const CONSULT=cid=>({id:'consult-'+cid,name:'Hable con nosotros primero',price:'Gratis, sin pago',short:'Cuéntenos qué necesita. Nos comunicamos con usted personalmente lo antes posible.',base:'No necesita pago. Envíe sus datos y nos comunicamos con usted.',addons:[],free:true});
 const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
 function buildCards(list){
 list.forEach(s=>{
@@ -272,13 +272,13 @@ async function sendLead(p){
 }
 $('l-send').addEventListener('click',async()=>{
  const box=$('l-msgbox'),name=$('l-name').value.trim(),email=$('l-email').value.trim(),phone=$('l-phone').value.trim(),contact=[email,phone].filter(Boolean).join(' / ');
- if($('l-hp').value){box.textContent='Gracias. Luis le contactará personalmente lo antes posible.';return;}
+ if($('l-hp').value){box.textContent='Gracias. Nos comunicaremos con usted personalmente lo antes posible.';return;}
  if(!name||!email||!phone){box.textContent='Escriba su nombre, su correo electrónico y su teléfono.';return;}
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Revise su correo electrónico.';return;}
  try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Espere un momento antes de enviar de nuevo.';return;}}catch(e){}
  const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,email:email,phone:phone,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,lang:'es',sent_at:new Date().toISOString()};
  $('l-send').disabled=true;
- try{const r=await sendLead(p);box.textContent=r.preview?'Solo vista previa: este formulario aún no está conectado, así que no se envió nada.':'Gracias. Luis le contactará personalmente lo antes posible.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-email').value='';$('l-phone').value='';$('l-msg').value='';}}
+ try{const r=await sendLead(p);box.textContent=r.preview?'Solo vista previa: este formulario aún no está conectado, así que no se envió nada.':'Gracias. Nos comunicaremos con usted personalmente lo antes posible.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-email').value='';$('l-phone').value='';$('l-msg').value='';}}
  catch(e){box.textContent='No pudimos enviarlo. Use el botón de WhatsApp de abajo o escriba a info@lstaxnotary.com.';}
  $('l-send').disabled=false;
 });
@@ -321,7 +321,7 @@ let savedAdds=[];
 
 $('send').addEventListener('click',async()=>{
  const box=$('f-msgbox'),name=$('f-name').value.trim(),email=$('f-email').value.trim(),phone=$('f-phone').value.trim();
- if($('f-hp').value){box.textContent='Gracias. Luis le contactará personalmente lo antes posible.';return;}
+ if($('f-hp').value){box.textContent='Gracias. Nos comunicaremos con usted personalmente lo antes posible.';return;}
  if(!name||!email||!phone){box.textContent='Escriba su nombre, su correo electrónico y su teléfono.';return;}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Revise su correo electrónico.';return;}
  if(!selSvc){box.textContent='Primero elija lo que necesita.';return;}
@@ -333,7 +333,7 @@ $('send').addEventListener('click',async()=>{
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (ES)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'es',message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',botcheck:''})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.success)throw new Error('send failed');
-  box.textContent='Gracias. Luis le contactará personalmente lo antes posible.';
+  box.textContent='Gracias. Nos comunicaremos con usted personalmente lo antes posible.';
   try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}
   $('f-name').value='';$('f-email').value='';$('f-phone').value='';
  }catch(e){box.textContent='No pudimos enviarlo. Escriba a info@lstaxnotary.com.';}

@@ -184,7 +184,6 @@ const $=id=>document.getElementById(id);
 
 const svcBox=$('services');
 let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Add to your appointment';
-const CONSULT=cid=>({id:'consult-'+cid,name:'Talk to us first',price:'Free, no payment',short:'Tell us what you need. We contact you personally as soon as possible.',base:'No payment needed. Send your details and we contact you.',addons:[],free:true});
 const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
 function buildCards(list){
 list.forEach(s=>{
@@ -232,7 +231,7 @@ function showCats(){
 function showCat(id){
  const cat=CATS.find(c=>c.id===id);if(!cat){showCats();return;}
  window.curCat=id;clearChosen();svcBox.innerHTML='';$('step1').textContent='1 · '+cat.name;
- buildCards([CONSULT(cat.id)].concat(cat.ids.map(svcById).filter(Boolean)));
+ buildCards(cat.ids.map(svcById).filter(Boolean));
  const back=document.createElement('p');back.className='alt';back.innerHTML='<a href="#" id="chg-cat">← Choose a different category</a>';
  svcBox.insertBefore(back,svcBox.firstChild);
  back.querySelector('a').addEventListener('click',e=>{e.preventDefault();showCats();});

@@ -183,7 +183,6 @@ const $=id=>document.getElementById(id);
 
 const svcBox=$('services');
 let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Agregue a su cita';
-const CONSULT=cid=>({id:'consult-'+cid,name:'Hable con nosotros primero',price:'Gratis, sin pago',short:'Cuéntenos qué necesita. Nos comunicamos con usted personalmente lo antes posible.',base:'No necesita pago. Envíe sus datos y nos comunicamos con usted.',addons:[],free:true});
 const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
 function buildCards(list){
 list.forEach(s=>{
@@ -231,7 +230,7 @@ function showCats(){
 function showCat(id){
  const cat=CATS.find(c=>c.id===id);if(!cat){showCats();return;}
  window.curCat=id;clearChosen();svcBox.innerHTML='';$('step1').textContent='1 · '+cat.name;
- buildCards([CONSULT(cat.id)].concat(cat.ids.map(svcById).filter(Boolean)));
+ buildCards(cat.ids.map(svcById).filter(Boolean));
  const back=document.createElement('p');back.className='alt';back.innerHTML='<a href="#" id="chg-cat">← Elegir otra categoría</a>';
  svcBox.insertBefore(back,svcBox.firstChild);
  back.querySelector('a').addEventListener('click',e=>{e.preventDefault();showCats();});

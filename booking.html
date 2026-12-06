@@ -63,7 +63,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="wrap">
 <header>
 <h1>Book your appointment</h1>
-<p class="sub">Choose what you need, pay the $25 booking credit, then tell us your preferred date and time. We confirm every appointment personally.</p>
+<p class="sub">Choose what you need, tell us your preferred date and time, and send your request. We confirm every appointment personally.</p>
 </header>
 <style>
 .ls-lead-card{background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:22px 22px 18px;margin:18px 0;box-shadow:0 8px 24px rgba(22,36,77,.08)}
@@ -82,26 +82,24 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="step" id="step2">2 · Add to your appointment</div>
 <div id="addons"></div>
 
-<div class="step" id="step3">3 · Pay your $25 booking credit</div>
-<div class="note-box"><strong>Booking credit: $25</strong>, applied to your total. If you cancel, you get the full $25 back. Apple Pay, card, Cash App Pay, Klarna and bank accepted. Right after payment you will tell us your preferred date and time here. By paying the booking credit you allow L &amp; S to charge the remaining balance to the same payment method after your service is completed.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pay the $25 booking credit</a></div>
 </div>
 </div>
 
 <div class="panel" id="panel-paid">
-<div class="paid-box"><strong>Thank you!</strong> Your $25 booking credit is received and applied to your total. Now choose your preferred day and time below. Appointments are about 2 hours apart. Luis will text or email you to confirm the exact time and place. Bring a valid photo ID for every signer and your documents UNSIGNED. Full checklist: <a href="prepare.html">lstaxnotary.com/prepare</a></div>
-<div class="step">4 · Date and time</div>
+<div class="paid-box">Choose your preferred day and time below. Appointments are about 2 hours apart. Luis will text or email you to confirm the exact time and place. Bring a valid photo ID for every signer and your documents UNSIGNED. Full checklist: <a href="prepare.html">lstaxnotary.com/prepare</a></div>
+<div class="step">3 · Date and time</div>
 <div class="chips" id="days"></div>
 <div class="chips" id="times"></div>
 <p class="tz" id="time-note" style="font-weight:700;color:#1f5fd2"></p>
 <p class="tz">Pick the day, then a time. Appointments are about 2 hours apart. Monday and Tuesday: 8 AM to 8 PM, in person or online. Other days: online only, 7 AM to 12 PM. All times Eastern. Your pick is a request; Luis confirms the exact time with you.</p>
 <p class="tz">Need a late or urgent time? Monday and Tuesday 11 PM to 3 AM, or after 10 PM on other days (online or mobile), may be possible by request. Tell us what you need and how long it will take. Not guaranteed; Luis confirms.</p>
-<div class="step">5 · Send your request</div>
+<div class="step">4 · Send your request</div>
 <label class="field"><span>Your name</span><input type="text" id="f-name" autocomplete="name"></label>
-<label class="field"><span>Email you used at payment</span><input type="email" id="f-email" autocomplete="email"></label>
+<label class="field"><span>Email</span><input type="email" id="f-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Phone</span><input type="tel" id="f-phone" required autocomplete="tel" maxlength="40"></label><input type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 <label class="optin"><input type="checkbox" id="f-optin"><span>Optional: check this box to get occasional updates and offers from L &amp; S Tax and Notary Services about our other services (tax, notary, LLC, insurance education, and more). You can stop anytime by replying STOP to a text or clicking unsubscribe in an email. If you leave it unchecked, we will only use your contact information to answer this request.</span></label>
-<button class="cta" id="send">Send my appointment request on WhatsApp</button>
+<p class="fineprint">We only use your details to answer this request, and we never share them. Requests reach us by email through the Web3Forms service. Do not send IDs, Social Security numbers or card numbers.</p><p class="fineprint">We will send you a confirmation by email.</p><button class="cta" id="send" type="button">Send my request</button><p class="alt" id="f-msgbox" role="status" style="font-weight:700"></p>
 <p class="alt">Prefer email? Write to <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> with the same details.</p>
-<p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. If you cancel, you get the full $25 back. We verify your booking credit payment before confirming. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
+<p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 </div>
 
 <div class="panel" id="panel-lead"><div class="step" id="lead-step">2 · Your details</div><label class="field"><span>Your name</span><input type="text" id="l-name" autocomplete="name" maxlength="80"></label><label class="field"><span>Email</span><input type="email" id="l-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Phone</span><input type="tel" id="l-phone" required autocomplete="tel" maxlength="40"></label><label class="field"><span>What do you need? (optional)</span><textarea id="l-msg" rows="3" maxlength="600" style="width:100%;font:inherit;padding:10px;border:1px solid #cbd5e3;border-radius:8px"></textarea></label><input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><label class="optin"><input type="checkbox" id="l-optin"><span id="l-optin-text"></span></label><p class="fineprint">We only use your details to answer this request, and we never share them. Requests reach us by email through the Web3Forms service. Do not send IDs, Social Security numbers or card numbers.</p><p class="fineprint">We will send you a confirmation by email.</p><button class="cta" id="l-send" type="button">Send my request</button><a class="cta" id="l-wa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Message us on WhatsApp</a><p class="alt"><a id="l-mail" href="#">Email us instead</a></p><p class="alt" id="l-msgbox" role="status" style="font-weight:700"></p></div>
@@ -183,11 +181,10 @@ const SERVICES=[
 ];
 let selSvc=null,selDay=null,selTime=null;
 const $=id=>document.getElementById(id);
-const PAID=new URLSearchParams(location.search).get('paid')==='1';
 
 const svcBox=$('services');
 let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Add to your appointment';
-const CONSULT=cid=>({id:'consult-'+cid,name:'Talk to us first',price:'Free, no payment',short:'Tell us what you need. Luis contacts you personally, usually the same day.',base:'No payment needed. Send your details and Luis contacts you.',addons:[],free:true});
+const CONSULT=cid=>({id:'consult-'+cid,name:'Talk to us first',price:'Free, no payment',short:'Tell us what you need. Luis contacts you personally as soon as possible.',base:'No payment needed. Send your details and Luis contacts you.',addons:[],free:true});
 const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
 function buildCards(list){
 list.forEach(s=>{
@@ -225,7 +222,7 @@ const CATS=[
 const svcById=id=>SERVICES.find(x=>x.id===id);
 const QP=new URLSearchParams(location.search);
 const PRE=QP.get('svc'),CATQ=QP.get('cat');
-const clearChosen=()=>{selSvc=null;$('panel-details').classList.remove('open');$('panel-lead').classList.remove('open');};
+const clearChosen=()=>{selSvc=null;$('panel-paid').classList.remove('open');$('panel-details').classList.remove('open');$('panel-lead').classList.remove('open');};
 function showCats(){
  clearChosen();svcBox.innerHTML='';$('step1').textContent='1 · What do you need?';
  CATS.forEach(c=>{const el=document.createElement('label');el.className='card';
@@ -259,8 +256,8 @@ function showCat(id){
 
 function applyMode(s){
  const free=isFree(s);
- ['step2','addons','step3'].forEach(i=>{$(i).style.display=free?'none':'';});
- $('pay-btn').parentElement.style.display=free?'none':'';$('summary').style.display=free?'none':'';
+ ['step2','addons'].forEach(i=>{$(i).style.display=free?'none':'';});
+ $('summary').style.display=free?'none':'';$('panel-paid').classList.toggle('open',!free);$('pre-fineprint').style.display=free?'':'none';
  $('panel-details').classList.add('open');
  $('panel-lead').classList.toggle('open',free);
  $('l-msgbox').textContent='';
@@ -276,20 +273,15 @@ async function sendLead(p){
 }
 $('l-send').addEventListener('click',async()=>{
  const box=$('l-msgbox'),name=$('l-name').value.trim(),email=$('l-email').value.trim(),phone=$('l-phone').value.trim(),contact=[email,phone].filter(Boolean).join(' / ');
- if($('l-hp').value){box.textContent='Thank you. Luis will contact you personally, usually the same day.';return;}
+ if($('l-hp').value){box.textContent='Thank you. Luis will contact you personally as soon as possible.';return;}
  if(!name||!email||!phone){box.textContent='Please enter your name, email and phone.';return;}
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Please check your email address.';return;}
  try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Please wait a moment before sending again.';return;}}catch(e){}
  const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,email:email,phone:phone,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,lang:'en',sent_at:new Date().toISOString()};
  $('l-send').disabled=true;
- try{const r=await sendLead(p);box.textContent=r.preview?'Preview only: this form is not connected yet, so nothing was sent.':'Thank you. Luis will contact you personally, usually the same day.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-email').value='';$('l-phone').value='';$('l-msg').value='';}}
+ try{const r=await sendLead(p);box.textContent=r.preview?'Preview only: this form is not connected yet, so nothing was sent.':'Thank you. Luis will contact you personally as soon as possible.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-email').value='';$('l-phone').value='';$('l-msg').value='';}}
  catch(e){box.textContent='We could not send that. Please use the WhatsApp button below or email info@lstaxnotary.com.';}
  $('l-send').disabled=false;
-});
-$('pay-btn').addEventListener('click',()=>{
- try{
-  localStorage.setItem('lsBook',JSON.stringify({svc:selSvc?selSvc.id:null,adds:[...document.querySelectorAll('#addons input:checked')].map(a=>a.value),det:savedDet,est:savedEst,lang:'en'}));
- }catch(e){}
 });
 
 function etNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return {dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),min:(+g('hour')%24)*60+(+g('minute'))};}
@@ -327,36 +319,26 @@ function renderTimes(dow,today){
 renderTimes(null);
 
 let savedAdds=[];
-function showPaid(restore){
- if(restore){
-  try{
-   const saved=JSON.parse(localStorage.getItem('lsBook')||'null');
-   if(saved&&saved.lang==='es'){location.replace('booking-es.html?paid=1');return;}
-   if(saved&&saved.svc){selSvc=SERVICES.find(s=>s.id===saved.svc)||null;}
-   if(saved&&saved.adds){savedAdds=saved.adds;}if(saved&&saved.det){savedDet=saved.det;savedEst=saved.est||'';}
-  }catch(e){}
- }
- $('pre-pay').style.display='none';
- $('pre-fineprint').style.display='none';
- $('panel-paid').classList.add('open');
- window.scrollTo(0,0);
-}
-if(PAID){showPaid(true);}
 
-$('send').addEventListener('click',()=>{
- const lines=[
-  'Hello L & S, I paid the $25 booking credit and would like to schedule my appointment.',
-  selSvc?'Service: '+selSvc.name+' ('+selSvc.price+')':null,
-  savedAdds.length?'Add-ons: '+savedAdds.join(', '):null,
-  savedEst?'Estimate from the service page: '+savedEst:null,
-  savedDet?'Details: '+savedDet:null,
-  selDay?'Preferred date: '+selDay:null,
-  selTime?'Preferred time: '+selTime+' ET':null,
-  $('f-name').value?'Name: '+$('f-name').value:null,
-  $('f-email').value?'Email used at payment: '+$('f-email').value:null,
-  'Updates and offers opt-in: '+($('f-optin').checked?'YES':'NO')+' ('+new Date().toLocaleDateString('en-US',{timeZone:'America/New_York'})+')'
- ].filter(Boolean);
- window.open('https://wa.me/13058107333?text='+encodeURIComponent(lines.join('\n')),'_blank');
+$('send').addEventListener('click',async()=>{
+ const box=$('f-msgbox'),name=$('f-name').value.trim(),email=$('f-email').value.trim(),phone=$('f-phone').value.trim();
+ if($('f-hp').value){box.textContent='Thank you. Luis will contact you personally as soon as possible.';return;}
+ if(!name||!email||!phone){box.textContent='Please enter your name, email and phone.';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Please check your email address.';return;}
+ if(!selSvc){box.textContent='Please choose what you need first.';return;}
+ try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Please wait a moment before sending again.';return;}}catch(e){}
+ const adds=[...document.querySelectorAll('#addons input:checked')].map(a=>a.value);
+ const msg=[adds.length?'Add-ons: '+adds.join(', '):'',savedEst?'Estimate: '+savedEst:'',savedDet?'Details: '+savedDet:'',selDay?'Preferred date: '+selDay:'',selTime?'Preferred time: '+selTime+' ET':''].filter(Boolean).join('\n');
+ $('send').disabled=true;
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (EN)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'en',message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',botcheck:''})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.success)throw new Error('send failed');
+  box.textContent='Thank you. Luis will contact you personally as soon as possible.';
+  try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}
+  $('f-name').value='';$('f-email').value='';$('f-phone').value='';
+ }catch(e){box.textContent='We could not send that. Please email info@lstaxnotary.com instead.';}
+ $('send').disabled=false;
 });
 </script>
 <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script><script>(function(){try{if(localStorage.getItem("ls_chat_auto_opened"))return;}catch(e){return;}if(!window.botpress||!window.botpress.on)return;window.botpress.on("webchat:initialized",function(){setTimeout(function(){try{if(localStorage.getItem("ls_chat_auto_opened"))return;localStorage.setItem("ls_chat_auto_opened","1");}catch(e){return;}window.botpress.open();},7000);});})();</script>

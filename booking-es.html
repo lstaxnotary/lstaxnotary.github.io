@@ -63,7 +63,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="wrap">
 <header>
 <h1>Reserve su cita</h1>
-<p class="sub">Elija lo que necesita, pague el crédito de reserva de $25, y luego díganos su fecha y hora preferida. Confirmamos cada cita personalmente.</p>
+<p class="sub">Elija lo que necesita, díganos su fecha y hora preferidas y envíe su solicitud. Confirmamos cada cita personalmente.</p>
 </header>
 <style>
 .ls-lead-card{background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:22px 22px 18px;margin:18px 0;box-shadow:0 8px 24px rgba(22,36,77,.08)}
@@ -82,26 +82,24 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="step" id="step2">2 · Agregue a su cita</div>
 <div id="addons"></div>
 
-<div class="step" id="step3">3 · Pague su crédito de reserva de $25</div>
-<div class="note-box"><strong>Crédito de reserva: $25</strong>, acreditado a su total. Si cancela, recibe el reembolso completo de los $25. Aceptamos Apple Pay, tarjeta, Cash App Pay, Klarna y banco. Justo después del pago, usted nos dirá su fecha y hora preferida aquí. Al pagar el crédito de reserva, usted permite que L &amp; S cargue el saldo restante al mismo método de pago una vez completado su servicio.<br><a class="dep-pay" id="pay-btn" href="https://buy.stripe.com/fZu7sL9OFfh229MbTngA800">Pague el crédito de reserva de $25</a></div>
 </div>
 </div>
 
 <div class="panel" id="panel-paid">
-<div class="paid-box"><strong>¡Gracias!</strong> Recibimos su crédito de reserva de $25, que se acredita a su total. Ahora elija su día y hora preferidos abajo. Las citas tienen unas 2 horas de separación. Luis le escribirá por texto o correo para confirmar la hora y el lugar exactos. Traiga una identificación oficial con foto vigente de cada firmante y sus documentos SIN FIRMAR. Lista completa: <a href="prepare.html?lang=es">lstaxnotary.com/prepare</a></div>
-<div class="step">4 · Fecha y hora</div>
+<div class="paid-box">Elija su día y hora preferidos abajo. Las citas tienen unas 2 horas de separación. Luis le escribirá por texto o correo para confirmar la hora y el lugar exactos. Traiga una identificación oficial con foto vigente de cada firmante y sus documentos SIN FIRMAR. Lista completa: <a href="prepare.html?lang=es">lstaxnotary.com/prepare</a></div>
+<div class="step">3 · Fecha y hora</div>
 <div class="chips" id="days"></div>
 <div class="chips" id="times"></div>
 <p class="tz" id="time-note" style="font-weight:700;color:#1f5fd2"></p>
 <p class="tz">Elija el día y luego la hora. Las citas tienen unas 2 horas de separación. Lunes y martes: de 8 AM a 8 PM, en persona o en línea. Los demás días: solo en línea, de 7 AM a 12 PM. Todas las horas son de la costa este (ET). Su selección es una solicitud; Luis le confirma la hora exacta.</p>
 <p class="tz">¿Necesita un horario tarde o urgente? Lunes y martes de 11 PM a 3 AM, o después de las 10 PM otros días (en línea o móvil), puede ser posible por solicitud. Cuéntenos qué necesita y cuánto tiempo tomará. No está garantizado; Luis lo confirma.</p>
-<div class="step">5 · Envíe su solicitud</div>
+<div class="step">4 · Envíe su solicitud</div>
 <label class="field"><span>Su nombre</span><input type="text" id="f-name" autocomplete="name"></label>
-<label class="field"><span>Correo que usó en el pago</span><input type="email" id="f-email" autocomplete="email"></label>
+<label class="field"><span>Correo electrónico</span><input type="email" id="f-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Teléfono</span><input type="tel" id="f-phone" required autocomplete="tel" maxlength="40"></label><input type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 <label class="optin"><input type="checkbox" id="f-optin"><span>Opcional: marque esta casilla para recibir noticias y ofertas ocasionales de L &amp; S Tax and Notary Services sobre nuestros otros servicios (impuestos, notario, LLC, educación sobre seguros y más). Puede cancelar cuando quiera respondiendo STOP a un texto o con el enlace de cancelar en un correo. Si no la marca, solo usaremos sus datos para responder a esta solicitud.</span></label>
-<button class="cta" id="send">Enviar mi solicitud de cita por WhatsApp</button>
+<p class="fineprint">Solo usamos sus datos para responder a esta solicitud y nunca los compartimos. Las solicitudes nos llegan por correo mediante el servicio Web3Forms. No envíe identificaciones, números de Seguro Social ni de tarjeta.</p><p class="fineprint">Le enviaremos una confirmación por correo electrónico.</p><button class="cta" id="send" type="button">Enviar mi solicitud</button><p class="alt" id="f-msgbox" role="status" style="font-weight:700"></p>
 <p class="alt">¿Prefiere correo? Escriba a <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> con los mismos datos.</p>
-<p class="fineprint">Solo con cita. Los horarios solicitados son solicitudes, nunca horarios garantizados. Haremos lo posible por ajustarnos a su horario preferido y lo confirmaremos personalmente. Las respuestas pueden tomar tiempo. Si cancela, recibe el reembolso completo de los $25. Verificamos el pago de su crédito de reserva antes de confirmar. Nunca envíe identificaciones, números de Seguro Social ni de tarjeta por WhatsApp ni por el chat del sitio web. Le diremos cómo enviar documentos de forma protegida.</p>
+<p class="fineprint">Solo con cita. Los horarios solicitados son solicitudes, nunca horarios garantizados. Haremos lo posible por ajustarnos a su horario preferido y lo confirmaremos personalmente. Las respuestas pueden tomar tiempo. Nunca envíe identificaciones, números de Seguro Social ni de tarjeta por WhatsApp ni por el chat del sitio web. Le diremos cómo enviar documentos de forma protegida.</p>
 </div>
 
 <div class="panel" id="panel-lead"><div class="step" id="lead-step">2 · Sus datos</div><label class="field"><span>Su nombre</span><input type="text" id="l-name" autocomplete="name" maxlength="80"></label><label class="field"><span>Correo electrónico</span><input type="email" id="l-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Teléfono</span><input type="tel" id="l-phone" required autocomplete="tel" maxlength="40"></label><label class="field"><span>¿Qué necesita? (opcional)</span><textarea id="l-msg" rows="3" maxlength="600" style="width:100%;font:inherit;padding:10px;border:1px solid #cbd5e3;border-radius:8px"></textarea></label><input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><label class="optin"><input type="checkbox" id="l-optin"><span id="l-optin-text"></span></label><p class="fineprint">Solo usamos sus datos para responder a esta solicitud y nunca los compartimos. Las solicitudes nos llegan por correo mediante el servicio Web3Forms. No envíe identificaciones, números de Seguro Social ni de tarjeta.</p><p class="fineprint">Le enviaremos una confirmación por correo electrónico.</p><button class="cta" id="l-send" type="button">Enviar mi solicitud</button><a class="cta" id="l-wa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Escríbanos por WhatsApp</a><p class="alt"><a id="l-mail" href="#">O escríbanos por correo</a></p><p class="alt" id="l-msgbox" role="status" style="font-weight:700"></p></div>
@@ -182,11 +180,10 @@ const SERVICES=[
 ];
 let selSvc=null,selDay=null,selTime=null;
 const $=id=>document.getElementById(id);
-const PAID=new URLSearchParams(location.search).get('paid')==='1';
 
 const svcBox=$('services');
 let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Agregue a su cita';
-const CONSULT=cid=>({id:'consult-'+cid,name:'Hable con nosotros primero',price:'Gratis, sin pago',short:'Cuéntenos qué necesita. Luis le contacta personalmente, generalmente el mismo día.',base:'No necesita pago. Envíe sus datos y Luis le contacta.',addons:[],free:true});
+const CONSULT=cid=>({id:'consult-'+cid,name:'Hable con nosotros primero',price:'Gratis, sin pago',short:'Cuéntenos qué necesita. Luis le contacta personalmente lo antes posible.',base:'No necesita pago. Envíe sus datos y Luis le contacta.',addons:[],free:true});
 const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
 function buildCards(list){
 list.forEach(s=>{
@@ -224,7 +221,7 @@ const CATS=[
 const svcById=id=>SERVICES.find(x=>x.id===id);
 const QP=new URLSearchParams(location.search);
 const PRE=QP.get('svc'),CATQ=QP.get('cat');
-const clearChosen=()=>{selSvc=null;$('panel-details').classList.remove('open');$('panel-lead').classList.remove('open');};
+const clearChosen=()=>{selSvc=null;$('panel-paid').classList.remove('open');$('panel-details').classList.remove('open');$('panel-lead').classList.remove('open');};
 function showCats(){
  clearChosen();svcBox.innerHTML='';$('step1').textContent='1 · ¿Qué necesita?';
  CATS.forEach(c=>{const el=document.createElement('label');el.className='card';
@@ -258,8 +255,8 @@ function showCat(id){
 
 function applyMode(s){
  const free=isFree(s);
- ['step2','addons','step3'].forEach(i=>{$(i).style.display=free?'none':'';});
- $('pay-btn').parentElement.style.display=free?'none':'';$('summary').style.display=free?'none':'';
+ ['step2','addons'].forEach(i=>{$(i).style.display=free?'none':'';});
+ $('summary').style.display=free?'none':'';$('panel-paid').classList.toggle('open',!free);$('pre-fineprint').style.display=free?'':'none';
  $('panel-details').classList.add('open');
  $('panel-lead').classList.toggle('open',free);
  $('l-msgbox').textContent='';
@@ -275,20 +272,15 @@ async function sendLead(p){
 }
 $('l-send').addEventListener('click',async()=>{
  const box=$('l-msgbox'),name=$('l-name').value.trim(),email=$('l-email').value.trim(),phone=$('l-phone').value.trim(),contact=[email,phone].filter(Boolean).join(' / ');
- if($('l-hp').value){box.textContent='Gracias. Luis le contactará personalmente, generalmente el mismo día.';return;}
+ if($('l-hp').value){box.textContent='Gracias. Luis le contactará personalmente lo antes posible.';return;}
  if(!name||!email||!phone){box.textContent='Escriba su nombre, su correo electrónico y su teléfono.';return;}
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Revise su correo electrónico.';return;}
  try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Espere un momento antes de enviar de nuevo.';return;}}catch(e){}
  const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,email:email,phone:phone,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,lang:'es',sent_at:new Date().toISOString()};
  $('l-send').disabled=true;
- try{const r=await sendLead(p);box.textContent=r.preview?'Solo vista previa: este formulario aún no está conectado, así que no se envió nada.':'Gracias. Luis le contactará personalmente, generalmente el mismo día.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-email').value='';$('l-phone').value='';$('l-msg').value='';}}
+ try{const r=await sendLead(p);box.textContent=r.preview?'Solo vista previa: este formulario aún no está conectado, así que no se envió nada.':'Gracias. Luis le contactará personalmente lo antes posible.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-email').value='';$('l-phone').value='';$('l-msg').value='';}}
  catch(e){box.textContent='No pudimos enviarlo. Use el botón de WhatsApp de abajo o escriba a info@lstaxnotary.com.';}
  $('l-send').disabled=false;
-});
-$('pay-btn').addEventListener('click',()=>{
- try{
-  localStorage.setItem('lsBook',JSON.stringify({svc:selSvc?selSvc.id:null,adds:[...document.querySelectorAll('#addons input:checked')].map(a=>a.value),det:savedDet,est:savedEst,lang:'es'}));
- }catch(e){}
 });
 
 function etNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return {dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),min:(+g('hour')%24)*60+(+g('minute'))};}
@@ -326,35 +318,26 @@ function renderTimes(dow,today){
 renderTimes(null);
 
 let savedAdds=[];
-function showPaid(restore){
- if(restore){
-  try{
-   const saved=JSON.parse(localStorage.getItem('lsBook')||'null');
-   if(saved&&saved.svc){selSvc=SERVICES.find(s=>s.id===saved.svc)||null;}
-   if(saved&&saved.adds){savedAdds=saved.adds;}if(saved&&saved.det){savedDet=saved.det;savedEst=saved.est||'';}
-  }catch(e){}
- }
- $('pre-pay').style.display='none';
- $('pre-fineprint').style.display='none';
- $('panel-paid').classList.add('open');
- window.scrollTo(0,0);
-}
-if(PAID){showPaid(true);}
 
-$('send').addEventListener('click',()=>{
- const lines=[
-  'Hola L & S, pagué el crédito de reserva de $25 y quisiera programar mi cita.',
-  selSvc?'Servicio: '+selSvc.name+' ('+selSvc.price+')':null,
-  savedAdds.length?'Adicionales: '+savedAdds.join(', '):null,
-  savedEst?'Estimado de la página del servicio: '+savedEst:null,
-  savedDet?'Detalles: '+savedDet:null,
-  selDay?'Fecha preferida: '+selDay:null,
-  selTime?'Hora preferida: '+selTime+' hora del Este':null,
-  $('f-name').value?'Nombre: '+$('f-name').value:null,
-  $('f-email').value?'Correo usado en el pago: '+$('f-email').value:null,
-  'Noticias y ofertas (opcional): '+($('f-optin').checked?'SÍ':'NO')+' ('+new Date().toLocaleDateString('es-US',{timeZone:'America/New_York'})+')'
- ].filter(Boolean);
- window.open('https://wa.me/13058107333?text='+encodeURIComponent(lines.join('\n')),'_blank');
+$('send').addEventListener('click',async()=>{
+ const box=$('f-msgbox'),name=$('f-name').value.trim(),email=$('f-email').value.trim(),phone=$('f-phone').value.trim();
+ if($('f-hp').value){box.textContent='Gracias. Luis le contactará personalmente lo antes posible.';return;}
+ if(!name||!email||!phone){box.textContent='Escriba su nombre, su correo electrónico y su teléfono.';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Revise su correo electrónico.';return;}
+ if(!selSvc){box.textContent='Primero elija lo que necesita.';return;}
+ try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Espere un momento antes de enviar de nuevo.';return;}}catch(e){}
+ const adds=[...document.querySelectorAll('#addons input:checked')].map(a=>a.value);
+ const msg=[adds.length?'Adicionales: '+adds.join(', '):'',savedEst?'Estimado: '+savedEst:'',savedDet?'Detalles: '+savedDet:'',selDay?'Fecha preferida: '+selDay:'',selTime?'Hora preferida: '+selTime+' hora del Este':''].filter(Boolean).join('\n');
+ $('send').disabled=true;
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (ES)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'es',message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',botcheck:''})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.success)throw new Error('send failed');
+  box.textContent='Gracias. Luis le contactará personalmente lo antes posible.';
+  try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}
+  $('f-name').value='';$('f-email').value='';$('f-phone').value='';
+ }catch(e){box.textContent='No pudimos enviarlo. Escriba a info@lstaxnotary.com.';}
+ $('send').disabled=false;
 });
 </script>
 <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script><script>(function(){try{if(localStorage.getItem("ls_chat_auto_opened"))return;}catch(e){return;}if(!window.botpress||!window.botpress.on)return;window.botpress.on("webchat:initialized",function(){setTimeout(function(){try{if(localStorage.getItem("ls_chat_auto_opened"))return;localStorage.setItem("ls_chat_auto_opened","1");}catch(e){return;}window.botpress.open();},7000);});})();</script>

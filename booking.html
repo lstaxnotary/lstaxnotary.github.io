@@ -91,7 +91,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <div class="chips" id="days"></div>
 <div class="chips" id="times"></div>
 <p class="tz" id="time-note" style="font-weight:700;color:#1f5fd2"></p>
-<p class="tz">Pick the day, then a time. Appointments are about 2 hours apart. Mon and Tue: available all day until midnight. Wed to Sun: evenings and late night, 10 PM to 2 AM. By appointment only. All times Eastern. Your pick is a request; we confirm the exact time with you.</p>
+<p class="tz">Pick the day, then a time. Appointments are about 2 hours apart. Mon and Tue: available all day until midnight. Wed to Sun: evenings and late night, 10 PM to midnight. By appointment only. All times Eastern. Your pick is a request; we confirm the exact time with you.</p>
 <p class="tz">Need a different time? Tell us what you need and how long it will take. Not guaranteed; we confirm.</p>
 <div class="step">4 · Send your request</div>
 <label class="field"><span>Your name</span><input type="text" id="f-name" autocomplete="name"></label>
@@ -286,7 +286,7 @@ $('l-send').addEventListener('click',async()=>{
 function etNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return {dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),min:(+g('hour')%24)*60+(+g('minute'))};}
 function slotMin(t){const m=t.match(/(\d+):(\d+) (AM|PM)/);return (+m[1]%12+(m[3]==='PM'?12:0))*60+(+m[2]);}
 function futureSlots(dow,list,today){if(!today)return list;const n=etNow();return list.filter(t=>slotMin(t)>n.min+60);}
-const SL_MT=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM'],SL_ON=['7:00 AM','9:00 AM','11:00 AM'];
+const SL_MT=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM','8:00 PM','10:00 PM'],SL_ON=['10:00 PM'];
 const daysBox=$('days');
 const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -301,8 +301,8 @@ for(let i=0;i<7;i++){
  daysBox.appendChild(b);
 }
 const timesBox=$('times');
-const SLOTS_MT=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM'];
-const SLOTS_ONLINE=['7:00 AM','9:00 AM','11:00 AM'];
+const SLOTS_MT=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM','8:00 PM','10:00 PM'];
+const SLOTS_ONLINE=['10:00 PM'];
 function renderTimes(dow,today){
  timesBox.innerHTML='';selTime=null;
  const note=$('time-note');

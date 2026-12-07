@@ -308,7 +308,7 @@ function renderTimes(dow,today){
  const note=$('time-note');
  if(dow===null){note.textContent='Pick a day first.';return;}
  const mt=(dow===1||dow===2);
- note.textContent=mt?'':'Online appointments only on this day.';
+ note.textContent='';
  futureSlots(dow,(mt?SLOTS_MT:SLOTS_ONLINE),today).forEach(t=>{
   const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;
   b.addEventListener('click',()=>{timesBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selTime=t;});

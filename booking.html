@@ -56,6 +56,15 @@ input[type=text],input[type=email],input[type=tel]{width:100%;padding:12px 14px;
 .notice{font-size:12px;color:#8a94a6;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
 footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 .err{color:#b3261e;font-size:14px;font-weight:700;display:none;margin:6px 0}
+
+.modal-bk{position:fixed;inset:0;background:rgba(9,18,38,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.modal-bk[hidden]{display:none}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:24px 26px;box-shadow:0 18px 50px rgba(9,18,38,.35);max-height:88vh;overflow:auto}
+.modal h3{font-size:19px;margin-bottom:10px;color:var(--ink)}
+.modal ul{margin:0 0 14px 20px;color:var(--ink);font-size:15px;line-height:1.55}
+.modal li{margin-bottom:8px}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-back{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font:700 14px Arial;color:var(--ink);cursor:pointer}
 </style>
 <link rel="icon" type="image/svg+xml" href="/logo-icon.svg"><link rel="canonical" href="https://lstaxnotary.com/booking.html"><link rel="describedby" href="https://lstaxnotary.com/llms.txt"><link rel="alternate" hreflang="en" href="https://lstaxnotary.com/booking.html"><link rel="alternate" hreflang="es" href="https://lstaxnotary.com/booking-es.html"><link rel="alternate" hreflang="x-default" href="https://lstaxnotary.com/booking.html"><meta property="og:type" content="website"><meta property="og:site_name" content="L &amp; S Tax and Notary Services"><meta property="og:title" content="Book an Appointment | L &amp; S Tax and Notary Services"><meta property="og:description" content="Book a mobile notary, remote online notarization or other appointment with L &amp; S Tax and Notary Services, serving Miami-Dade, Broward and West Palm Beach."><meta property="og:url" content="https://lstaxnotary.com/booking.html"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://lstaxnotary.com/media/hero-vision.jpg"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
@@ -97,6 +106,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <label class="field"><span>Your name</span><input type="text" id="f-name" autocomplete="name"></label>
 <label class="field"><span>Email</span><input type="email" id="f-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Phone</span><input type="tel" id="f-phone" required autocomplete="tel" maxlength="40"></label><input type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 <label class="optin"><input type="checkbox" id="f-optin"><span>Optional: check this box to get occasional updates and offers from L &amp; S Tax and Notary Services about our other services (tax, notary, LLC, insurance education, and more). You can stop anytime by replying STOP to a text or clicking unsubscribe in an email. If you leave it unchecked, we will only use your contact information to answer this request.</span></label>
+</div>
 <p class="fineprint">We only use your details to answer this request, and we never share them. Requests reach us by email through the Web3Forms service. Do not send IDs, Social Security numbers or card numbers.</p><p class="fineprint">We will confirm by text or WhatsApp.</p><button class="cta" id="send" type="button">Send my request</button><p class="alt" id="f-msgbox" role="status" style="font-weight:700"></p>
 <p class="alt">Prefer email? Write to <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> with the same details.</p>
 <p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. We will do our best to match your preferred time and will confirm personally. Replies may take time. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
@@ -108,6 +118,18 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <p class="notice">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE. I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS.</p>
 <p class="notice">NO SOY UN ABOGADO LICENCIADO PARA EJERCER LA ABOGACÍA EN EL ESTADO DE FLORIDA, Y NO PUEDO DAR ASESORAMIENTO LEGAL NI ACEPTAR HONORARIOS POR ASESORAMIENTO LEGAL. NO ESTOY ACREDITADO PARA REPRESENTARLO EN ASUNTOS DE INMIGRACIÓN.</p>
 <footer>© 2026 L &amp; S Tax and Notary Services · Miami, Florida · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></footer>
+</div>
+<div class="modal-bk" id="fund-bk" hidden>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="fund-t">
+<h3 id="fund-t">Before you book: business funding</h3>
+<ul>
+<li>You pay us nothing for this service, ever. We never charge you a fee before or after your loan.</li>
+<li>If your loan funds, the lender may pay us a referral fee. The lender alone makes every loan decision. We do not approve, promise or guarantee funding.</li>
+<li>We help you prepare and organize your paperwork and connect you with a lender.</li>
+<li>Business-purpose loans only. No mortgage or home loans.</li>
+</ul>
+<p class="fineprint">When you tap "I understand and agree", we record the date and time of your agreement with your request.</p>
+<div class="row"><button class="cta" id="fund-agree" type="button">I understand and agree</button><button class="btn-back" id="fund-back" type="button">Go back</button></div>
 </div>
 <script>
 const SERVICES=[
@@ -161,7 +183,7 @@ const SERVICES=[
   addons:[]},
  {id:'credit',name:'Credit repair',price:'confirmed before any work',short:'Review your credit reports and plan next steps.',base:'Tell us what you need help with. We confirm the scope and the price with you before any work starts.',addons:[]},
  {id:'life',name:'Life insurance education',price:'confirmed before any work',short:'Plain-language education on life insurance and annuities.',base:'A review of your life insurance needs and plain-language education on life insurance, annuity and family protection options. We confirm the details with you.',addons:[]},
- {id:'funding',name:'Business funding preparation',price:'confirmed before any work',short:'Get your business paperwork ready for funding.',base:'If you need help getting funding for your business, we help guide you and get your paperwork ready. We confirm the scope and the price with you before any work starts.',addons:[]},
+ {id:'funding',name:'Business funding preparation',price:'no cost to you',short:'Get your business paperwork ready for funding.',base:'If you need help getting funding for your business, we help you get your paperwork ready and connect you with a lender. You pay us nothing for this help. If your loan funds, the lender may pay us a referral fee, and the lender makes every loan decision. Business-purpose loans only; no mortgage or home loans.',addons:[]},
  {id:'business',name:'LLC and business services',price:'LLC $300 · website $599 · bundle $999.99',
   short:'LLC paperwork, business website creation, and the combined startup bundle.',
   base:'Florida LLC paperwork: $300 total including required state filing fees. Business website creation: $599. LLC + business website startup bundle: $999.99 one time, including Florida LLC paperwork and required state fees, bilingual website setup, logo, business-listing setup, initial domain/business-email setup and SEO. Ongoing subscriptions and renewals are paid by the client.',
@@ -265,7 +287,7 @@ function applyMode(s){
 }
 document.getElementById('l-optin-text').textContent=(document.querySelector('label.optin span')||{}).textContent||'';
 async function sendLead(p){
- const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+(p.service||'General')+' (EN)',from_name:'L & S website',name:p.name,contact:p.contact,email:p.email||'',phone:p.phone||'',service:p.service,language:p.lang,message:p.message||'(none)',updates_ok:p.optin?'yes':'no',botcheck:''})});
+ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+(p.service||'General')+' (EN)',from_name:'L & S website',name:p.name,contact:p.contact,email:p.email||'',phone:p.phone||'',service:p.service,language:p.lang,message:p.message||'(none)',updates_ok:p.optin?'yes':'no',funding_disclosure:p.funding_disclosure||'n/a',botcheck:''})});
  const j=await r.json().catch(()=>({}));
  if(!r.ok||!j.success)throw new Error('send failed');
  return {ok:true};
@@ -275,8 +297,9 @@ $('l-send').addEventListener('click',async()=>{
  if($('l-hp').value){box.textContent='Thank you. We will contact you personally as soon as possible.';return;}
  if(!name||!email||!phone){box.textContent='Please enter your name, email and phone.';return;}
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Please check your email address.';return;}
+ if(selSvc&&selSvc.id==='funding'&&!fundAgreed){fundBtn=$('l-send');fundBk.hidden=false;return;}
  try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Please wait a moment before sending again.';return;}}catch(e){}
- const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,email:email,phone:phone,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,lang:'en',sent_at:new Date().toISOString()};
+ const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,email:email,phone:phone,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,funding_disclosure:(selSvc&&selSvc.id==='funding')?('agreed '+fundAgreed):'n/a',lang:'en',sent_at:new Date().toISOString()};
  $('l-send').disabled=true;
  try{const r=await sendLead(p);box.textContent=r.preview?'Preview only: this form is not connected yet, so nothing was sent.':'Thank you. We will contact you personally as soon as possible.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-email').value='';$('l-phone').value='';$('l-msg').value='';}}
  catch(e){box.textContent='We could not send that. Please use the WhatsApp button below or email info@lstaxnotary.com.';}
@@ -319,18 +342,23 @@ renderTimes(null);
 
 let savedAdds=[];
 
+let fundAgreed='',fundBtn=null;
+const fundBk=$('fund-bk');
+$('fund-agree').addEventListener('click',()=>{fundAgreed=new Date().toLocaleString('en-US',{timeZone:'America/New_York'})+' ET';fundBk.hidden=true;const b=fundBtn;fundBtn=null;if(b)b.click();});
+$('fund-back').addEventListener('click',()=>{fundBtn=null;fundBk.hidden=true;});
 $('send').addEventListener('click',async()=>{
  const box=$('f-msgbox'),name=$('f-name').value.trim(),email=$('f-email').value.trim(),phone=$('f-phone').value.trim();
  if($('f-hp').value){box.textContent='Thank you. We will contact you personally as soon as possible.';return;}
  if(!name||!email||!phone){box.textContent='Please enter your name, email and phone.';return;}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Please check your email address.';return;}
  if(!selSvc){box.textContent='Please choose what you need first.';return;}
+ if(selSvc.id==='funding'&&!fundAgreed){fundBtn=$('send');fundBk.hidden=false;return;}
  try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Please wait a moment before sending again.';return;}}catch(e){}
  const adds=[...document.querySelectorAll('#addons input:checked')].map(a=>a.value);
  const msg=[adds.length?'Add-ons: '+adds.join(', '):'',savedEst?'Estimate: '+savedEst:'',savedDet?'Details: '+savedDet:'',selDay?'Preferred date: '+selDay:'',selTime?'Preferred time: '+selTime+' ET':''].filter(Boolean).join('\n');
  $('send').disabled=true;
  try{
-  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (EN)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'en',message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',botcheck:''})});
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (EN)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'en',message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',funding_disclosure:fundAgreed?('agreed '+fundAgreed):'n/a',botcheck:''})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.success)throw new Error('send failed');
   box.textContent='Thank you. We will contact you personally as soon as possible.';

@@ -56,6 +56,15 @@ input[type=text],input[type=email],input[type=tel]{width:100%;padding:12px 14px;
 .notice{font-size:12px;color:#8a94a6;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
 footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 .err{color:#b3261e;font-size:14px;font-weight:700;display:none;margin:6px 0}
+
+.modal-bk{position:fixed;inset:0;background:rgba(9,18,38,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.modal-bk[hidden]{display:none}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:24px 26px;box-shadow:0 18px 50px rgba(9,18,38,.35);max-height:88vh;overflow:auto}
+.modal h3{font-size:19px;margin-bottom:10px;color:var(--ink)}
+.modal ul{margin:0 0 14px 20px;color:var(--ink);font-size:15px;line-height:1.55}
+.modal li{margin-bottom:8px}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-back{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font:700 14px Arial;color:var(--ink);cursor:pointer}
 </style>
 <link rel="icon" type="image/svg+xml" href="/logo-icon.svg"><link rel="canonical" href="https://lstaxnotary.com/booking-es.html"><link rel="describedby" href="https://lstaxnotary.com/llms.txt"><link rel="alternate" hreflang="en" href="https://lstaxnotary.com/booking.html"><link rel="alternate" hreflang="es" href="https://lstaxnotary.com/booking-es.html"><link rel="alternate" hreflang="x-default" href="https://lstaxnotary.com/booking.html"><meta property="og:type" content="website"><meta property="og:site_name" content="L &amp; S Tax and Notary Services"><meta property="og:title" content="Reserve su cita | L &amp; S Tax and Notary Services"><meta property="og:description" content="Reserve una cita de notario móvil, notarización remota en línea u otro servicio con L &amp; S Tax and Notary Services, en Miami-Dade, Broward y West Palm Beach."><meta property="og:url" content="https://lstaxnotary.com/booking-es.html"><meta property="og:locale" content="es_US"><meta property="og:image" content="https://lstaxnotary.com/media/hero-vision.jpg"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
@@ -97,6 +106,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <label class="field"><span>Su nombre</span><input type="text" id="f-name" autocomplete="name"></label>
 <label class="field"><span>Correo electrónico</span><input type="email" id="f-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Teléfono</span><input type="tel" id="f-phone" required autocomplete="tel" maxlength="40"></label><input type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 <label class="optin"><input type="checkbox" id="f-optin"><span>Opcional: marque esta casilla para recibir noticias y ofertas ocasionales de L &amp; S Tax and Notary Services sobre nuestros otros servicios (impuestos, notario, LLC, educación sobre seguros y más). Puede cancelar cuando quiera respondiendo STOP a un texto o con el enlace de cancelar en un correo. Si no la marca, solo usaremos sus datos para responder a esta solicitud.</span></label>
+</div>
 <p class="fineprint">Solo usamos sus datos para responder a esta solicitud y nunca los compartimos. Las solicitudes nos llegan por correo mediante el servicio Web3Forms. No envíe identificaciones, números de Seguro Social ni de tarjeta.</p><p class="fineprint">Le confirmaremos por texto o WhatsApp.</p><button class="cta" id="send" type="button">Enviar mi solicitud</button><p class="alt" id="f-msgbox" role="status" style="font-weight:700"></p>
 <p class="alt">¿Prefiere correo? Escriba a <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> con los mismos datos.</p>
 <p class="fineprint">Solo con cita. Los horarios solicitados son solicitudes, nunca horarios garantizados. Haremos lo posible por ajustarnos a su horario preferido y lo confirmaremos personalmente. Las respuestas pueden tomar tiempo. Nunca envíe identificaciones, números de Seguro Social ni de tarjeta por WhatsApp ni por el chat del sitio web. Le diremos cómo enviar documentos de forma protegida.</p>
@@ -108,6 +118,18 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <p class="notice">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE. I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS.</p>
 <p class="notice">NO SOY UN ABOGADO LICENCIADO PARA EJERCER LA ABOGACÍA EN EL ESTADO DE FLORIDA, Y NO PUEDO DAR ASESORAMIENTO LEGAL NI ACEPTAR HONORARIOS POR ASESORAMIENTO LEGAL. NO ESTOY ACREDITADO PARA REPRESENTARLO EN ASUNTOS DE INMIGRACIÓN.</p>
 <footer>© 2026 L &amp; S Tax and Notary Services · Miami, Florida · <a href="privacy-es.html" style="color:inherit">Privacidad</a> · <a href="terms-es.html" style="color:inherit">Términos</a></footer>
+</div>
+<div class="modal-bk" id="fund-bk" hidden>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="fund-t">
+<h3 id="fund-t">Antes de reservar: financiamiento de negocios</h3>
+<ul>
+<li>Usted no nos paga nada por este servicio, nunca. Nunca le cobramos una tarifa antes ni después de su préstamo.</li>
+<li>Si su préstamo se financia, el prestamista puede pagarnos una tarifa de referido. Solo el prestamista toma cada decisión sobre el préstamo. Nosotros no aprobamos, prometemos ni garantizamos financiamiento.</li>
+<li>Le ayudamos a preparar y organizar sus documentos y le conectamos con un prestamista.</li>
+<li>Solo préstamos para fines de negocio. No préstamos hipotecarios ni para vivienda.</li>
+</ul>
+<p class="fineprint">Cuando toca "Entiendo y acepto", registramos la fecha y la hora de su aceptación junto con su solicitud.</p>
+<div class="row"><button class="cta" id="fund-agree" type="button">Entiendo y acepto</button><button class="btn-back" id="fund-back" type="button">Volver</button></div>
 </div>
 <script>
 const SERVICES=[
@@ -161,7 +183,7 @@ const SERVICES=[
   addons:[]},
  {id:'credit',name:'Reparación de crédito',price:'se confirma antes de empezar',short:'Revise sus reportes de crédito y planifique los próximos pasos.',base:'Cuéntenos en qué necesita ayuda. Confirmamos con usted el alcance y el precio antes de empezar cualquier trabajo.',addons:[]},
  {id:'life',name:'Educación sobre seguros de vida',price:'se confirma antes de empezar',short:'Educación en lenguaje claro sobre seguros de vida y anualidades.',base:'Una revisión de sus necesidades de seguro de vida y educación en lenguaje claro sobre seguros de vida, anualidades y protección familiar. Confirmamos los detalles con usted.',addons:[]},
- {id:'funding',name:'Preparación para financiamiento de negocios',price:'se confirma antes de empezar',short:'Prepare los documentos de su negocio para el financiamiento.',base:'Si necesita ayuda para conseguir financiamiento para su negocio, le orientamos y le ayudamos a preparar sus documentos. Confirmamos con usted el alcance y el precio antes de empezar cualquier trabajo.',addons:[]},
+ {id:'funding',name:'Preparación para financiamiento de negocios',price:'sin costo para usted',short:'Prepare los documentos de su negocio para el financiamiento.',base:'Si necesita ayuda para conseguir financiamiento para su negocio, le ayudamos a preparar sus documentos y le conectamos con un prestamista. Usted no nos paga nada por esta ayuda. Si su préstamo se financia, el prestamista puede pagarnos una tarifa de referido, y el prestamista toma cada decisión sobre el préstamo. Solo préstamos para fines de negocio; no préstamos hipotecarios ni para vivienda.',addons:[]},
  {id:'business',name:'Servicios de LLC y negocios',price:'LLC $300 · sitio web $599 · paquete combinado $999.99',
   short:'Trámites de LLC, creación de sitios web para negocios y paquete inicial combinado.',
   base:'Trámites de LLC en Florida: $300 total, incluidas las tarifas estatales requeridas. Creación de sitio web comercial: $599. Paquete inicial LLC + sitio web comercial: $999.99 una sola vez, incluye trámites de LLC en Florida y tarifas estatales requeridas, configuración de sitio web bilingüe, logotipo, perfiles comerciales, configuración inicial de dominio y correo comercial y SEO. El cliente paga suscripciones y renovaciones continuas.', addons:[]},
@@ -264,7 +286,7 @@ function applyMode(s){
 }
 document.getElementById('l-optin-text').textContent=(document.querySelector('label.optin span')||{}).textContent||'';
 async function sendLead(p){
- const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+(p.service||'General')+' (ES)',from_name:'L & S website',name:p.name,contact:p.contact,email:p.email||'',phone:p.phone||'',service:p.service,language:p.lang,message:p.message||'(none)',updates_ok:p.optin?'yes':'no',botcheck:''})});
+ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+(p.service||'General')+' (ES)',from_name:'L & S website',name:p.name,contact:p.contact,email:p.email||'',phone:p.phone||'',service:p.service,language:p.lang,message:p.message||'(none)',updates_ok:p.optin?'yes':'no',funding_disclosure:p.funding_disclosure||'n/a',botcheck:''})});
  const j=await r.json().catch(()=>({}));
  if(!r.ok||!j.success)throw new Error('send failed');
  return {ok:true};
@@ -274,8 +296,9 @@ $('l-send').addEventListener('click',async()=>{
  if($('l-hp').value){box.textContent='Gracias. Nos comunicaremos con usted personalmente lo antes posible.';return;}
  if(!name||!email||!phone){box.textContent='Escriba su nombre, su correo electrónico y su teléfono.';return;}
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Revise su correo electrónico.';return;}
+ if(selSvc&&selSvc.id==='funding'&&!fundAgreed){fundBtn=$('l-send');fundBk.hidden=false;return;}
  try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Espere un momento antes de enviar de nuevo.';return;}}catch(e){}
- const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,email:email,phone:phone,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,lang:'es',sent_at:new Date().toISOString()};
+ const p={service:selSvc?selSvc.name:'',category:(typeof curCat==='string'?curCat:''),name:name,contact:contact,email:email,phone:phone,message:$('l-msg').value.trim().slice(0,600),optin:$('l-optin').checked,funding_disclosure:(selSvc&&selSvc.id==='funding')?('agreed '+fundAgreed):'n/a',lang:'es',sent_at:new Date().toISOString()};
  $('l-send').disabled=true;
  try{const r=await sendLead(p);box.textContent=r.preview?'Solo vista previa: este formulario aún no está conectado, así que no se envió nada.':'Gracias. Nos comunicaremos con usted personalmente lo antes posible.';if(r.ok){try{localStorage.setItem('lsLeadTs',String(Date.now()));}catch(e){}$('l-name').value='';$('l-email').value='';$('l-phone').value='';$('l-msg').value='';}}
  catch(e){box.textContent='No pudimos enviarlo. Use el botón de WhatsApp de abajo o escriba a info@lstaxnotary.com.';}
@@ -318,18 +341,23 @@ renderTimes(null);
 
 let savedAdds=[];
 
+let fundAgreed='',fundBtn=null;
+const fundBk=$('fund-bk');
+$('fund-agree').addEventListener('click',()=>{fundAgreed=new Date().toLocaleString('es-US',{timeZone:'America/New_York'})+' ET';fundBk.hidden=true;const b=fundBtn;fundBtn=null;if(b)b.click();});
+$('fund-back').addEventListener('click',()=>{fundBtn=null;fundBk.hidden=true;});
 $('send').addEventListener('click',async()=>{
  const box=$('f-msgbox'),name=$('f-name').value.trim(),email=$('f-email').value.trim(),phone=$('f-phone').value.trim();
  if($('f-hp').value){box.textContent='Gracias. Nos comunicaremos con usted personalmente lo antes posible.';return;}
  if(!name||!email||!phone){box.textContent='Escriba su nombre, su correo electrónico y su teléfono.';return;}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){box.textContent='Revise su correo electrónico.';return;}
  if(!selSvc){box.textContent='Primero elija lo que necesita.';return;}
+ if(selSvc.id==='funding'&&!fundAgreed){fundBtn=$('send');fundBk.hidden=false;return;}
  try{const last=Number(localStorage.getItem('lsLeadTs')||0);if(Date.now()-last<30000){box.textContent='Espere un momento antes de enviar de nuevo.';return;}}catch(e){}
  const adds=[...document.querySelectorAll('#addons input:checked')].map(a=>a.value);
  const msg=[adds.length?'Adicionales: '+adds.join(', '):'',savedEst?'Estimado: '+savedEst:'',savedDet?'Detalles: '+savedDet:'',selDay?'Fecha preferida: '+selDay:'',selTime?'Hora preferida: '+selTime+' hora del Este':''].filter(Boolean).join('\n');
  $('send').disabled=true;
  try{
-  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (ES)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'es',message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',botcheck:''})});
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (ES)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'es',message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',funding_disclosure:fundAgreed?('agreed '+fundAgreed):'n/a',botcheck:''})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.success)throw new Error('send failed');
   box.textContent='Gracias. Nos comunicaremos con usted personalmente lo antes posible.';

@@ -74,7 +74,13 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <h1>Book your appointment</h1>
 <p class="sub">Choose what you need, tell us your preferred date and time, and send your request. We confirm every appointment personally.</p>
 </header>
+<div class="meet-mini"><img src="/media/ua-7b5475dc.jpg" alt="Luis Maradiaga"><div><strong>Luis Maradiaga</strong><span>Notary · Tax Preparer · Independent Life &amp; Annuities Broker</span></div></div>
 <style>
+.meet-mini{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:14px 18px;margin:0 0 18px;box-shadow:0 8px 24px rgba(22,36,77,.08)}
+.meet-mini img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px #2f7bff}
+.meet-mini strong{display:block;color:#16244d;font-size:16px}
+.meet-mini span{color:#41507a;font-size:13px}
+.where-label{font-weight:700;color:#16244d;margin:14px 0 8px;font-size:15px}
 .ls-lead-card{background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:22px 22px 18px;margin:18px 0;box-shadow:0 8px 24px rgba(22,36,77,.08)}
 .ls-lead-card h2{margin:0 0 4px;font-size:20px;color:#16244d}
 .ls-lead-card p.sub2{margin:0 0 14px;color:#41507a;font-size:14px}
@@ -96,6 +102,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 
 <div class="panel" id="panel-paid">
 <div class="paid-box">Choose your preferred day and time below. Appointments are about 2 hours apart. We will text or email you to confirm the exact time and place. Bring a valid photo ID for every signer and your documents UNSIGNED. Full checklist: <a href="prepare.html">lstaxnotary.com/prepare</a></div>
+<p class="where-label">Where should we meet?</p><div class="chips" id="where-chips"></div>
 <div class="step">3 · Date and time</div>
 <div class="chips" id="days"></div>
 <div class="chips" id="times"></div>
@@ -106,14 +113,12 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 <label class="field"><span>Your name</span><input type="text" id="f-name" autocomplete="name"></label>
 <label class="field"><span>Email</span><input type="email" id="f-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Phone</span><input type="tel" id="f-phone" required autocomplete="tel" maxlength="40"></label><input type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 <label class="optin"><input type="checkbox" id="f-optin"><span>Optional: check this box to get occasional updates and offers from L &amp; S Tax and Notary Services about our other services (tax, notary, LLC, insurance education, and more). You can stop anytime by replying STOP to a text or clicking unsubscribe in an email. If you leave it unchecked, we will only use your contact information to answer this request.</span></label>
-</div>
 <p class="fineprint">We only use your details to answer this request, and we never share them. Do not send IDs, Social Security numbers or card numbers.</p><button class="cta" id="send" type="button">Send my request</button><p class="alt" id="f-msgbox" role="status" style="font-weight:700"></p>
 <p class="alt">Prefer email? Write to <a href="mailto:info@lstaxnotary.com">info@lstaxnotary.com</a> with the same details.</p>
 <p class="fineprint">By appointment. Requested times are requests, never guaranteed slots. Replies may take time. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
 </div>
 
-<div class="panel" id="panel-lead"><div class="step" id="lead-step">2 · Your details</div><label class="field"><span>Your name</span><input type="text" id="l-name" autocomplete="name" maxlength="80"></label><label class="field"><span>Email</span><input type="email" id="l-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Phone</span><input type="tel" id="l-phone" required autocomplete="tel" maxlength="40"></label><label class="field"><span>What do you need? (optional)</span><textarea id="l-msg" rows="3" maxlength="600" style="width:100%;font:inherit;padding:10px;border:1px solid #cbd5e3;border-radius:8px"></textarea></label><input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><label class="optin"><input type="checkbox" id="l-optin"><span id="l-optin-text"></span></label><p class="fineprint">We only use your details to answer this request, and we never share them. Do not send IDs, Social Security numbers or card numbers.</p><button class="cta" id="l-send" type="button">Send my request</button><a class="cta" id="l-wa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Message us on WhatsApp</a><p class="alt"><a id="l-mail" href="#">Email us instead</a></p><p class="alt" id="l-msgbox" role="status" style="font-weight:700"></p></div>
-<p class="fineprint" id="pre-fineprint">By appointment. Never send IDs, Social Security numbers or card numbers through WhatsApp or the website chat. We will tell you how to send documents in a protected form.</p>
+<div class="panel" id="panel-lead"><div class="step" id="lead-step">2 · Your details</div><label class="field"><span>Your name</span><input type="text" id="l-name" autocomplete="name" maxlength="80"></label><label class="field"><span>Email</span><input type="email" id="l-email" required autocomplete="email" maxlength="120"></label><label class="field"><span>Phone</span><input type="tel" id="l-phone" required autocomplete="tel" maxlength="40"></label><label class="field"><span>What do you need? (optional)</span><textarea id="l-msg" rows="3" maxlength="600" style="width:100%;font:inherit;padding:10px;border:1px solid #cbd5e3;border-radius:8px"></textarea></label><input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><label class="optin"><input type="checkbox" id="l-optin"><span id="l-optin-text"></span></label><p class="fineprint">We only use your details to answer this request, and we never share them. Do not send IDs, Social Security numbers or card numbers. We will tell you how to send documents in a protected form.</p><button class="cta" id="l-send" type="button">Send my request</button><a class="cta" id="l-wa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Message us on WhatsApp</a><p class="alt"><a id="l-mail" href="#">Email us instead</a></p><p class="alt" id="l-msgbox" role="status" style="font-weight:700"></p></div>
 
 <p class="notice">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE. I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS.</p>
 <p class="notice">NO SOY UN ABOGADO LICENCIADO PARA EJERCER LA ABOGACÍA EN EL ESTADO DE FLORIDA, Y NO PUEDO DAR ASESORAMIENTO LEGAL NI ACEPTAR HONORARIOS POR ASESORAMIENTO LEGAL. NO ESTOY ACREDITADO PARA REPRESENTARLO EN ASUNTOS DE INMIGRACIÓN.</p>
@@ -130,6 +135,7 @@ footer{padding:10px 0 40px;font-size:12px;color:#8a94a6}
 </ul>
 <p class="fineprint">When you tap "I understand and agree", we record the date and time of your agreement with your request.</p>
 <div class="row"><button class="cta" id="fund-agree" type="button">I understand and agree</button><button class="btn-back" id="fund-back" type="button">Go back</button></div>
+</div>
 </div>
 <script>
 const SERVICES=[
@@ -202,6 +208,8 @@ const SERVICES=[
   addons:[]}
 ];
 let selSvc=null,selDay=null,selTime=null;
+const WHERE_OPTS=['We come to you','Video call','Phone call'];let selWhere=WHERE_OPTS[0];
+function renderWhere(def){selWhere=def;const box=$('where-chips');if(!box)return;box.innerHTML='';WHERE_OPTS.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='chip'+(w===selWhere?' sel':'');b.textContent=w;b.addEventListener('click',()=>{selWhere=w;box.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');});box.appendChild(b);});}
 const $=id=>document.getElementById(id);
 
 const svcBox=$('services');
@@ -234,7 +242,11 @@ list.forEach(s=>{
 });}
 
 const CATS=[
- {id:'notary',name:'Notary',desc:'Mobile and online notary, closings, apostille, translation',ids:['mobile','ron','package-buyer','package-seller','package-refi','package-cash','package','immigration','reverse','apostille','translation','facility','wedding']},
+ {id:'mobile',name:'Mobile notary visit',desc:'We come to you in Miami-Dade, Broward or West Palm Beach.',ids:['mobile']},
+ {id:'ron',name:'Remote online notarization',desc:'Notarized by video, from anywhere.',ids:['ron']},
+ {id:'apostille',name:'Apostille processing',desc:'Apostilles for documents headed abroad.',ids:['apostille']},
+ {id:'translation',name:'Document translation',desc:'Translation between English and Spanish.',ids:['translation']},
+ {id:'notary-other',name:'Other notary services',desc:'Closings, signing packages, immigration form help, facility visits and weddings',ids:['package-buyer','package-seller','package-refi','package-cash','package','immigration','reverse','facility','wedding']},
  {id:'taxes',name:'Taxes',desc:'Personal and business tax returns',ids:['tax-personal','tax-business']},
  {id:'llc',name:'LLC and business paperwork',desc:'Florida LLC paperwork and the startup bundle',ids:['llc','bundle']},
  {id:'website',name:'Website design',desc:'A professional website for your business',ids:['website','bundle']},
@@ -260,6 +272,7 @@ function showCat(id){
  
 }
 {
+ renderWhere(WHERE_OPTS[0]);
  let cid=CATQ&&CATS.find(c=>c.id===CATQ)?CATQ:null;
  if(!cid&&PRE){const f=CATS.find(c=>c.ids.includes(PRE));if(f)cid=f.id;}
  if(cid)showCat(cid);else showCats();
@@ -278,7 +291,7 @@ function showCat(id){
 function applyMode(s){
  const free=isFree(s);
  ['step2','addons'].forEach(i=>{$(i).style.display=free?'none':'';});
- $('summary').style.display=free?'none':'';$('panel-paid').classList.toggle('open',!free);$('pre-fineprint').style.display=free?'':'none';
+ $('summary').style.display=free?'none':'';$('panel-paid').classList.toggle('open',!free);renderWhere(s.id==='ron'?WHERE_OPTS[1]:WHERE_OPTS[0]);
  $('panel-details').classList.add('open');
  $('panel-lead').classList.toggle('open',free);
  $('l-msgbox').textContent='';
@@ -358,7 +371,7 @@ $('send').addEventListener('click',async()=>{
  const msg=[adds.length?'Add-ons: '+adds.join(', '):'',savedEst?'Estimate: '+savedEst:'',savedDet?'Details: '+savedDet:'',selDay?'Preferred date: '+selDay:'',selTime?'Preferred time: '+selTime+' ET':''].filter(Boolean).join('\n');
  $('send').disabled=true;
  try{
-  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (EN)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'en',message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',funding_disclosure:fundAgreed?('agreed '+fundAgreed):'n/a',botcheck:''})});
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'8e53c3cf-c611-42ba-917c-7148dc118712',subject:'New website request: '+selSvc.name+' (EN)',from_name:'L & S website',name:name,contact:email+' / '+phone,email:email,phone:phone,service:selSvc.name,language:'en',where:selWhere,message:msg||'(none)',updates_ok:$('f-optin').checked?'yes':'no',funding_disclosure:fundAgreed?('agreed '+fundAgreed):'n/a',botcheck:''})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.success)throw new Error('send failed');
   box.textContent='Thank you. We will contact you personally as soon as possible.';

@@ -183,9 +183,9 @@ const SERVICES=[
   short:'Notarizations at hospitals and correctional facilities.',
   base:'Notarizations at hospitals and correctional facilities are arranged case by case. Tell us the facility and situation in your request and we will quote it.',
   addons:[]},
- {id:'wedding',name:'Wedding officiant',price:'$300',
-  short:'Wedding ceremony officiant services.',
-  base:'Wedding officiant service inside Notary: $300. See the notary-services area for general travel pricing.',
+ {id:'wedding',name:"Christian Wedding Officiant & Florida Notary Public",price:'Get a quote',
+  short:'Request a quote based on the date, venue and services you need.',
+  base:"Tell us the date and venue and whether you need witnesses. We’ll confirm what’s included in your quote before you book.",
   addons:[]},
  {id:'tax-personal',name:'Personal tax return',price:'$200',
   short:'Individual income tax return preparation.',
@@ -223,6 +223,7 @@ const $=id=>document.getElementById(id);
 const svcBox=$('services');
 let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Add to your appointment';
 const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
+const originalSend=$('send').textContent;
 function buildCards(list){
 list.forEach(s=>{
  const el=document.createElement('label');
@@ -242,8 +243,9 @@ list.forEach(s=>{
     ab.appendChild(a);
    });
   }else{
-   ab.innerHTML='<p class="desc" style="margin-bottom:6px">No add-ons for this service. Everything above is included in the quoted price.</p>';
+   ab.innerHTML=s.id==='wedding'?'<p class="desc">Request a quote based on the date, venue and services you need.</p>':'<p class="desc" style="margin-bottom:6px">No add-ons for this service. Everything above is included in the quoted price.</p>';
   }
+  $('send').textContent=s.id==='wedding'?"Get a quote":originalSend;
   applyMode(s);
  });
  svcBox.appendChild(el);
@@ -286,7 +288,7 @@ function showCat(id){
  if(cid)showCat(cid);else showCats();
  if(PRE){const c=svcBox.querySelector('.card[data-svc-id="'+PRE+'"]');if(c)c.click();}
  const DET=(QP.get('d')||'').slice(0,400),EST=(QP.get('est')||'').slice(0,60);
- if(DET&&selSvc){
+ if(DET&&selSvc&&selSvc.id!=='wedding'){
   savedDet=DET;savedEst=EST;pickerActive=true;$('step2').textContent='2 · Your estimate';
   const box=document.createElement('div');box.className='note-box';
   const st=document.createElement('strong');st.textContent='Estimate from the service page'+': '+EST;

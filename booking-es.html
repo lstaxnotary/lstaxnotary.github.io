@@ -182,9 +182,9 @@ const SERVICES=[
   short:'Notarizaciones en hospitales y centros correccionales.',
   base:'Las notarizaciones en hospitales y centros correccionales se coordinan caso por caso. Cuéntenos el lugar y la situación en su solicitud y le daremos un precio.',
   addons:[]},
- {id:'wedding',name:'Oficiante de bodas',price:'$300',
-  short:'Servicios de oficiante para ceremonias de boda.',
-  base:'Servicio de oficiante de bodas dentro de Notaría: $300. Consulte el área de servicios notariales para las tarifas generales de viaje.',
+ {id:'wedding',name:"Oficiante de bodas cristianas y Notary Public de Florida",price:'Solicitar cotización',
+  short:'Cotización según la fecha, el lugar y los servicios solicitados.',
+  base:"Indique la fecha y el lugar de la ceremonia y si necesita testigos. Le confirmaremos qué incluye la cotización antes de reservar.",
   addons:[]},
  {id:'tax-personal',name:'Declaración de impuestos personal',price:'$200',
   short:'Preparación de la declaración de impuestos individual.',
@@ -221,6 +221,7 @@ const $=id=>document.getElementById(id);
 const svcBox=$('services');
 let pickerActive=false,savedDet='',savedEst='';const STEP2='2 · Agregue a su cita';
 const isFree=s=>!!s.free||['credit','life','funding'].includes(s.id);
+const originalSend=$('send').textContent;
 function buildCards(list){
 list.forEach(s=>{
  const el=document.createElement('label');
@@ -240,8 +241,9 @@ list.forEach(s=>{
     ab.appendChild(a);
    });
   }else{
-   ab.innerHTML='<p class="desc" style="margin-bottom:6px">Este servicio no tiene adicionales. Todo lo anterior está incluido en el precio indicado.</p>';
+   ab.innerHTML=s.id==='wedding'?'<p class="desc">Cotización según la fecha, el lugar y los servicios solicitados.</p>':'<p class="desc" style="margin-bottom:6px">Este servicio no tiene adicionales. Todo lo anterior está incluido en el precio indicado.</p>';
   }
+  $('send').textContent=s.id==='wedding'?"Solicitar cotización":originalSend;
   applyMode(s);
  });
  svcBox.appendChild(el);
@@ -284,7 +286,7 @@ function showCat(id){
  if(cid)showCat(cid);else showCats();
  if(PRE){const c=svcBox.querySelector('.card[data-svc-id="'+PRE+'"]');if(c)c.click();}
  const DET=(QP.get('d')||'').slice(0,400),EST=(QP.get('est')||'').slice(0,60);
- if(DET&&selSvc){
+ if(DET&&selSvc&&selSvc.id!=='wedding'){
   savedDet=DET;savedEst=EST;pickerActive=true;$('step2').textContent='2 · Su estimado';
   const box=document.createElement('div');box.className='note-box';
   const st=document.createElement('strong');st.textContent='Estimado de la página del servicio'+': '+EST;

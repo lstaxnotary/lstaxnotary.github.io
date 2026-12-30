@@ -9,7 +9,7 @@
     '.ls-appt-extra{position:relative;display:inline-grid;vertical-align:top}',
     '.ls-appt-extra>.header-cta,.ls-appt-extra>.ls-req-btn{width:100%;box-sizing:border-box;cursor:pointer}',
     '.ls-appt-extra-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:100;width:100%;min-width:290px;box-sizing:border-box;padding:12px;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(22,36,77,.28);display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}',
-    '.ls-appt-extra-bottom .ls-appt-extra-menu{top:auto;bottom:calc(100% + 8px)}',
+    '.ls-appt-extra-bottom .ls-appt-extra-menu{top:auto;bottom:calc(100% + 8px);left:0;right:auto;width:min(290px,calc(100vw - 32px));min-width:0}',
     '.ls-appt-extra-menu[hidden]{display:none}',
     '.ls-appt-extra-menu a{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:8px 10px;border:0;border-radius:10px;background:#eef3fb;color:#16244d;font:700 16px/1.25 Arial,sans-serif;text-decoration:none;white-space:normal}',
     '.ls-appt-extra-menu a.ls-appt-book{grid-column:1/-1;background:#16244d;color:#f0c95f}',

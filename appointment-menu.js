@@ -16,7 +16,7 @@
     '.ls-appt-extra-menu a:hover,.ls-appt-extra-menu a:focus-visible{text-decoration:underline}',
     '@media(max-width:767px){.ls-appt-extra-menu{min-width:0}}'
   ].join('');
-  document.head.appendChild(style);
+  document.body.appendChild(style);
 
   var nextId = 1;
   function addMenu(trigger, isBottom) {
